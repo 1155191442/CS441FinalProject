@@ -1,0 +1,6 @@
+reviews_Electronics.json.gz
+
+*.docx
+*.pptx
+.ipynb_checkpoints/
+__pycache__/
