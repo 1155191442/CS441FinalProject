@@ -7,7 +7,7 @@ validation sets.
 
 ## Training data at a glance
 
-Final as of Dec 13, 2026 (git tag `train-v1`).
+Final as of Dec 13, 2026.
 
 | | `data_full/train.csv` | `data_full/val.csv` |
 |---|---|---|

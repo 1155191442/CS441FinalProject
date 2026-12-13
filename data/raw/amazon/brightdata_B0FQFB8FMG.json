@@ -1,0 +1,11 @@
+[
+ {
+  "timestamp": "2026-12-13T04:18:13.346Z",
+  "input": {
+   "url": "https://www.amazon.com/dp/B0FQFB8FMG",
+   "max_reviews": 20
+  },
+  "error": "Message was shown: \"Sign in to see customer reviews.\"",
+  "error_code": "blocked"
+ }
+]
