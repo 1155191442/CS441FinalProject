@@ -77,3 +77,73 @@ df["word_count"] = df["text"].str.split().str.len()
 1. logistic regression on `word_count` alone, should be near AUROC 0.5;
 2. TF-IDF + logistic regression: validation AUROC and the 40 highest-weighted positive features, which
    should not contain disclosure vocabulary.
+
+## Grading rubric
+
+Grades are based on the video and the report. Gradescope scores out of 165; the final grade is computed
+against a target of 150 (plus up to 50 from proposals). Points beyond 200 count towards XP.
+
+| component | points | breakdown |
+|---|---|---|
+| Problem description | 15 | goal and motivation clearly stated [5]; use case well explained [5]; formulation as an ML problem is clear [5] |
+| ML approach | 40 | design explained and justified for at least a baseline and one approach [5]; training approach and hyperparameters explained [5]; quality / innovation [15 average, 30 excellent] |
+| Data | 40 | data sources and collection process explained [5]; curation and organization of datasets explained [5]; quality / effort / innovation [15 average, 30 excellent] |
+| Experiments & analysis | 40 | results clearly presented [10]; conclusions well-justified and sound [10]; quality / thoroughness / innovation [10 average, 20 excellent] |
+| Video | 30 | describes the required components [10]; overall clarity and quality [10 average, 20 excellent] |
+| **Total** | **165** | target 150 |
+
+Deductions:
+
+| checklist item | penalty |
+|---|---|
+| project requirements not met (e.g. test data is from an ML source) | -20 |
+| no group attribution or contributions listed | -10 |
+| link to code or data missing | -30 |
+
+## Proposal
+
+### Purpose and users
+
+- **Purpose.** Estimate from a text review how likely an electronics review was written by someone who
+  got the product for free in exchange for reviewing it, so users can curate useful reviews more easily.
+- **User and value.** Shoppers comparing electronics, while reading reviews before buying, especially on
+  sites that show no "free product" label. It lets them weigh paying customers' opinions more heavily and
+  see a truer picture of the product.
+- **Motivation.** Much advertising arrives as reviews. Incentivized ones can leave falsely positive
+  impressions and push people to trust only top reviewers, leaving less room for ordinary buyers.
+- **Why ML.** Free-product reviews almost never say they are free (none of 114 Best Buy Tech Insider
+  Network reviews we checked did), so keyword rules cannot catch them. The signal lies in writing
+  patterns, which a model has to learn from labelled examples.
+
+### Prediction task
+
+| | |
+|---|---|
+| Input | review title and body (text) |
+| Output | a score in [0, 1] that the reviewer received the product for free (Amazon Vine / Best Buy Tech Insider Network) rather than buying it |
+| Metric | AUROC, plus precision and recall at a fixed threshold, reported per test set and compared with a length-only baseline |
+| Required performance | on balanced, length-matched test sets: AUROC of at least 0.75 and at least 0.1 above the length-only baseline; recall of at least 0.7 at precision of at least 0.65 |
+
+Free-product reviews are much longer than typical ones, so a useful model must capture more than length.
+
+### Data
+
+- **Training and validation.** The Electronics category of the 2014 UCSD Amazon review dataset. Positives
+  are about 4,800 reviews that disclose a free or discounted product (Amazon Vine, "in exchange for an
+  honest review"), with the disclosure sentence removed. Negatives are other reviews of the same products,
+  matched in length. The 2014 version is used because Amazon deleted most incentivized reviews in 2016.
+- **Test.** Two sets collected by us, about 150 + 150 reviews each:
+  (A) Best Buy, positives tagged "Tech Insider Network Member" (product given free), negatives from
+  Verified Purchasers of the same products; (B) current Amazon, positives labelled "Amazon Vine Customer
+  Review of Free Product", negatives Verified Purchase reviews of the same products.
+
+### Approach
+
+| model | role |
+|---|---|
+| logistic regression on review length alone | control |
+| logistic regression on TF-IDF features of the text | baseline |
+| pretrained DistilBERT encoder fine-tuned with a classification layer | proposed approach |
+
+The baseline builds its representation from scratch on this data. The proposed approach uses a pretrained
+text encoder and the moderate amount of training data to fine-tune toward our objective.

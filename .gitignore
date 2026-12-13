@@ -4,3 +4,7 @@ reviews_Electronics.json.gz
 *.pptx
 .ipynb_checkpoints/
 __pycache__/
+441-Final-Project/
+*.pkl
+checkpoints/
+runs/
