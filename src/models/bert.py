@@ -66,6 +66,8 @@ class BertModel(BaseModel):
         p = self.params
         torch.manual_seed(p["seed"]); np.random.seed(p["seed"])
         self.model = self._new_model()
+        if self.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats()
         train_dl = DataLoader(_DS(self._encode(texts), np.asarray(labels)), batch_size=p["batch_size"], shuffle=True)
         total = p["max_steps"] or len(train_dl) * p["epochs"]
         opt = torch.optim.AdamW(self.model.parameters(), lr=p["lr"], weight_decay=p["weight_decay"])
@@ -101,6 +103,9 @@ class BertModel(BaseModel):
         if best_state is not None:
             self.model.load_state_dict(best_state)
         self.best_val_auroc = best
+        on_gpu = self.device.type == "cuda"
+        self.compute = {"device": torch.cuda.get_device_name(0) if on_gpu else self.device.type,
+                        "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if on_gpu else None}
         return self
 
     @torch.no_grad()

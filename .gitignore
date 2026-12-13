@@ -5,6 +5,7 @@ reviews_Electronics.json.gz
 .ipynb_checkpoints/
 __pycache__/
 441-Final-Project/
+venv-cs441/
 *.pkl
 checkpoints/
 runs/

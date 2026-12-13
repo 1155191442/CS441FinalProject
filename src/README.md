@@ -21,11 +21,23 @@ Entry points at the repo root:
 | `train.py` | train one model, evaluate on val and every test set present, write `runs/<name>/` |
 | `cv.py` | grouped 5-fold cross-validation; pairs stay together, folds grouped by reviewer (default) or `--group product` |
 | `evaluate.py` | score saved models on the test sets; several runs are averaged as an ensemble |
+| `sweeps.sh` | the hyperparameter sweeps (`tfidf`, `bert`) and `summary`, which writes `results/` |
+
+## Setup
+
+```
+python3.12 -m venv venv-cs441
+venv-cs441/bin/pip install -r requirements.txt
+```
+
+On a Linux ARM machine with NVIDIA GPUs (GH200), install the CUDA build of torch first, since the
+default wheel may be CPU-only:
+`venv-cs441/bin/pip install --index-url https://download.pytorch.org/whl/cu129 torch`
 
 ## Quick start
 
 ```
-source 441-Final-Project/bin/activate
+source venv-cs441/bin/activate
 python train.py --model length            # control, seconds
 python train.py --model tfidf             # baseline, seconds
 python train.py --model bert --dry-run    # 10 steps, checks the GPU path

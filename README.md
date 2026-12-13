@@ -72,6 +72,91 @@ product. Rules, per-row results and the full report are in `audit/`.
 - About 252 positives read as if something was cut (for example a review that opens with "So I was surprised..."), against 16 negatives. A model could learn this seam.
 - Negatives have more low-star reviews (star rating alone scores 0.567 AUROC) and are often posted later than their positive (46% more than 30 days later).
 
+## Model results on validation
+
+Run Dec 13, 2026: trained on `data_full/train.csv`, scored on `data_full/val.csv` (520 pairs). The test
+sets are not scored yet. `results/val_results.csv` has one row per run and `results/val_scores.csv` the
+per-review scores of the final models; `sweeps.sh` reproduces both.
+
+| Model | AUROC (95% interval) | Recall at precision 0.65 | Training time |
+|---|---|---|---|
+| Length only (control) | 0.504 (0.499-0.509) | 0.01 | under 1 s, CPU |
+| TF-IDF + logistic regression, default | 0.753 (0.696-0.799) | 0.756 | 2.5 s, CPU |
+| TF-IDF + logistic regression, best of 36 | 0.759 (0.706-0.804) | 0.796 | 3.2 s, CPU |
+| DistilBERT, one seed (mean of 3) | 0.766 (seeds: 0.760, 0.764, 0.774) | 0.771 to 0.873 | 88 s, 1 GPU |
+| DistilBERT, 3-seed ensemble | 0.772 (0.723-0.814) | 0.860 | 263 s, 1 GPU |
+
+The intervals resample validation reviewers. The threshold is the lowest one with precision of at
+least 0.65 on validation, so precision is about 0.65 for every model and recall is the number to compare.
+
+**DistilBERT and TF-IDF are level.** The gap between them (0.01 to 0.02) is smaller than either
+interval (about 0.05 each way) and close to the spread between seeds (standard deviation 0.007).
+Both meet the proposal's targets on validation; both are about 0.25 above the length control.
+
+### Where the score comes from
+
+| Validation subset | Pairs | TF-IDF, default | DistilBERT, ensemble |
+|---|---|---|---|
+| All | 520 | 0.753 | 0.772 |
+| Negative says it was bought | 204 | 0.910 | 0.951 |
+| Negative says nothing about how it was obtained | 309 | 0.637 | 0.629 |
+| Positive's reviewer has 1 positive in validation | 149 | 0.615 | 0.649 |
+| ... 2-4 positives | 95 | 0.614 | 0.633 |
+| ... 5-9 positives | 111 | 0.800 | 0.830 |
+| ... 10 or more positives | 165 | 0.903 | 0.896 |
+
+DistilBERT's gain is in the pairs whose negative says it was bought. Where the negative says nothing,
+it is no better than TF-IDF, and both stay near 0.63. (TF-IDF here is the `train.py` default with
+`min_df=2`; the table further up uses `min_df=3`, hence 0.753 against 0.754.)
+
+### Hyperparameters
+
+DistilBERT is fine-tuned end to end: AdamW, batch 16, 3 epochs (1,071 steps), 10% warmup then linear
+decay, weight decay 0.01, gradient clipping at 1.0. Validation AUROC is checked twice per epoch and the
+best checkpoint kept. Learning rate and input length were swept with seed 0:
+
+| Learning rate | 256 tokens | 512 tokens |
+|---|---|---|
+| 1e-5 | 0.753 | 0.757 |
+| 2e-5 | 0.746 | **0.760** |
+| 3e-5 | 0.749 | 0.758 |
+| 5e-5 | 0.741 | 0.759 |
+
+512 tokens is ahead at every learning rate, by 0.011 on average, which is about the size of the seed
+spread. Learning rate makes no clear difference. The final models use 2e-5 and 512 tokens.
+
+TF-IDF + logistic regression, 36 fits (`C` across, `ngram_max` / `min_df` down):
+
+| | 0.1 | 0.3 | 1 | 3 | 10 | 30 |
+|---|---|---|---|---|---|---|
+| 1-grams, min_df 1 | 0.729 | 0.742 | 0.750 | 0.745 | 0.731 | 0.717 |
+| 1-grams, min_df 2 | 0.730 | 0.742 | 0.749 | 0.744 | 0.726 | 0.708 |
+| 1-grams, min_df 5 | 0.731 | 0.744 | 0.750 | 0.742 | 0.720 | 0.698 |
+| 1-2 grams, min_df 1 | 0.728 | 0.738 | 0.752 | **0.759** | 0.756 | 0.754 |
+| 1-2 grams, min_df 2 | 0.729 | 0.740 | 0.753 | 0.758 | 0.755 | 0.751 |
+| 1-2 grams, min_df 5 | 0.731 | 0.743 | 0.755 | 0.756 | 0.749 | 0.744 |
+
+### Compute
+
+| | |
+|---|---|
+| Hardware | 1 NVIDIA GH200 GPU (95.6 GB GPU memory), 16 CPU cores, 64 GB RAM. TF-IDF ran on CPU only |
+| GPU job | 15 min 49 s wall clock, 0.26 GPU-hours, for 11 fine-tunes (8 sweep runs, 3 seeds) and a 10-step dry run |
+| One fine-tune | 49 s at 256 tokens, 88 s at 512 tokens. Training time inside the job: 809 s |
+| Peak GPU memory | 2.27 GB at 256 tokens, 3.64 GB at 512 (allocated by PyTorch) |
+| TF-IDF grid | 36 fits in 174 s wall clock, 65 s of it fitting |
+| Software | Python 3.12, torch 2.13.0 (CUDA 12.9), transformers 5.27.1, scikit-learn 1.10.0 |
+| Storage | the 3 saved DistilBERT models take 0.8 GB in `runs/` (not in git) |
+
+A first submission of the GPU job failed after 27 s, before training, and is not counted above.
+
+### Limits of these numbers
+
+- Each DistilBERT number is the best of 6 checkpoints, and the configuration the best of 8, all chosen
+  on validation. The TF-IDF "best of 36" is chosen the same way. These are slightly optimistic; the test
+  sets will give the unbiased comparison.
+- GPU runs do not repeat exactly: seed 0 gave 0.7597 in the sweep and 0.7598 when run again.
+
 ## Which data to load
 
 **Train on `data_full/train.csv`, validate on `data_full/val.csv`.** They are built from the full

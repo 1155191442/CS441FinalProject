@@ -34,24 +34,29 @@ def precision_recall(y, s, threshold):
     return tp / max(tp + fp, 1), tp / max(tp + fn, 1)
 
 
-def bootstrap_auroc(y, s, n=1000, seed=0):
+def bootstrap_auroc(y, s, groups=None, n=1000, seed=0):
+    """95% interval for AUROC. With `groups`, whole groups are resampled instead of rows."""
     rng = np.random.default_rng(seed)
     y, s = np.asarray(y), np.asarray(s)
+    units = None if groups is None else [np.flatnonzero(np.asarray(groups) == k) for k in np.unique(groups)]
+    m = len(y) if units is None else len(units)
     vals = []
     for _ in range(n):
-        idx = rng.integers(0, len(y), len(y))
+        idx = rng.integers(0, m, m)
+        if units is not None:
+            idx = np.concatenate([units[j] for j in idx])
         if len(set(y[idx])) == 2:
             vals.append(roc_auc_score(y[idx], s[idx]))
     return float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
 
 
-def evaluate(y, s, threshold, name="", ci=True):
-    """One dict per evaluated set."""
+def evaluate(y, s, threshold, name="", ci=True, groups=None):
+    """One dict per evaluated set. `groups` (e.g. data.pair_reviewer) makes the interval resample groups."""
     prec, rec = precision_recall(y, s, threshold)
     out = {"set": name, "n": int(len(y)), "auroc": auroc(y, s),
            "threshold": float(threshold), "precision": prec, "recall": rec}
     if ci:
-        out["auroc_ci95"] = bootstrap_auroc(y, s)
+        out["auroc_ci95"] = bootstrap_auroc(y, s, groups)
     return out
 
 

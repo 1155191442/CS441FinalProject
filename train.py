@@ -32,6 +32,8 @@ def parse():
     ap.add_argument("--no-save", action="store_true")
     # tfidf
     ap.add_argument("--C", type=float, default=1.0)
+    ap.add_argument("--ngram-max", type=int, default=2)
+    ap.add_argument("--min-df", type=int, default=2)
     # bert
     ap.add_argument("--pretrained", default="distilbert-base-uncased")
     ap.add_argument("--epochs", type=int, default=3)
@@ -46,7 +48,7 @@ def parse():
 
 def build(args):
     if args.model == "tfidf":
-        return get_model("tfidf", C=args.C)
+        return get_model("tfidf", C=args.C, ngram_max=args.ngram_max, min_df=args.min_df)
     if args.model == "bert":
         return get_model("bert", pretrained=args.pretrained, epochs=args.epochs, lr=args.lr,
                          max_len=args.max_len, batch_size=args.batch_size, dropout=args.dropout,
@@ -76,9 +78,10 @@ def main():
     sv = model.predict_proba(val["input_text"])
     thr = M.choose_threshold(val["label"], sv)
     results["threshold"] = thr
-    r = M.evaluate(val["label"], sv, thr, name="val"); results["sets"].append(r); print(M.fmt(r))
+    r = M.evaluate(val["label"], sv, thr, name="val", groups=D.pair_reviewer(val))
+    results["sets"].append(r); print(M.fmt(r))
     results["breakdowns"]["val_by_reviewer_activity"] = M.evaluate_by(
-        val["label"], sv, D.reviewer_activity(train, val), thr)
+        val["label"], sv, D.reviewer_activity(val), thr)
     scores.append(pd.DataFrame({"set": "val", "id": val["id"], "label": val["label"], "score": sv}))
 
     for plat in D.available_tests(args.data):
@@ -95,6 +98,8 @@ def main():
         results["top_features"] = model.top_features()
     if hasattr(model, "history"):
         results["history"] = model.history
+    if hasattr(model, "compute"):
+        results["compute"] = model.compute
 
     pd.concat(scores).to_csv(out / "scores.csv", index=False)
     (out / "results.json").write_text(json.dumps(results, indent=2))

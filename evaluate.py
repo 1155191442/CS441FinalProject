@@ -44,7 +44,8 @@ def main():
     sets = [("val", val)] + [(f"test_{p}", D.load_test(p, args.data)) for p in D.available_tests(args.data)]
     for name, df in sets:
         s = np.mean([m.predict_proba(df["input_text"]) for m in models], axis=0)
-        r = M.evaluate(df["label"], s, thr, name=name); results["sets"].append(r); print(M.fmt(r))
+        groups = D.pair_reviewer(df) if name == "val" else None
+        r = M.evaluate(df["label"], s, thr, name=name, groups=groups); results["sets"].append(r); print(M.fmt(r))
         for col in ("strict_match", "category"):
             if col in df:
                 results["breakdowns"][f"{name}_by_{col}"] = M.evaluate_by(df["label"], s, df[col], thr)
