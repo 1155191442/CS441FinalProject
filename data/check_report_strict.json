@@ -1,0 +1,502 @@
+{
+  "split": "strict",
+  "n_train": 4234,
+  "n_val": 790,
+  "pos_rate_train": 0.5,
+  "pos_rate_val": 0.5,
+  "length_only_auroc_val[word_count]": 0.5025,
+  "length_only_auroc_train[word_count]": 0.5064,
+  "length_only_auroc_val[log(word_count)]": 0.5025,
+  "length_only_auroc_train[log(word_count)]": 0.5064,
+  "tfidf_lr": {
+    "settings": "TfidfVectorizer(lowercase, ngram_range=(1,2), min_df=3, sublinear_tf=True) on title + ' . ' + text; LogisticRegression(C=1, max_iter=3000)",
+    "n_features": 63903,
+    "val_auroc": 0.699,
+    "train_auroc": 0.9865,
+    "val_precision_at_0.5": 0.625,
+    "val_recall_at_0.5": 0.6203
+  },
+  "top_positive_features": [
+    [
+      "included",
+      1.256
+    ],
+    [
+      "compact",
+      1.124
+    ],
+    [
+      "our",
+      1.066
+    ],
+    [
+      "wireless",
+      1.028
+    ],
+    [
+      "impressive",
+      1.028
+    ],
+    [
+      "inches",
+      1.012
+    ],
+    [
+      "sound quality",
+      0.987
+    ],
+    [
+      "very",
+      0.986
+    ],
+    [
+      "tablets",
+      0.975
+    ],
+    [
+      "excellent",
+      0.913
+    ],
+    [
+      "fire",
+      0.905
+    ],
+    [
+      "size",
+      0.889
+    ],
+    [
+      "both",
+      0.873
+    ],
+    [
+      "review",
+      0.873
+    ],
+    [
+      "usb ports",
+      0.872
+    ],
+    [
+      "current",
+      0.866
+    ],
+    [
+      "easy",
+      0.853
+    ],
+    [
+      "micro",
+      0.836
+    ],
+    [
+      "port",
+      0.836
+    ],
+    [
+      "about the",
+      0.828
+    ],
+    [
+      "pictures",
+      0.824
+    ],
+    [
+      "headphones",
+      0.823
+    ],
+    [
+      "overall",
+      0.815
+    ],
+    [
+      "are",
+      0.808
+    ],
+    [
+      "micro usb",
+      0.805
+    ],
+    [
+      "is very",
+      0.788
+    ],
+    [
+      "he",
+      0.788
+    ],
+    [
+      "given",
+      0.779
+    ],
+    [
+      "using",
+      0.773
+    ],
+    [
+      "storage",
+      0.765
+    ],
+    [
+      "black",
+      0.759
+    ],
+    [
+      "earbuds",
+      0.754
+    ],
+    [
+      "usb",
+      0.749
+    ],
+    [
+      "ports",
+      0.741
+    ],
+    [
+      "the sound",
+      0.738
+    ],
+    [
+      "there are",
+      0.737
+    ],
+    [
+      "kindle fire",
+      0.733
+    ],
+    [
+      "can be",
+      0.726
+    ],
+    [
+      "would have",
+      0.721
+    ],
+    [
+      "whether",
+      0.717
+    ]
+  ],
+  "top_negative_features": [
+    [
+      "bought",
+      -2.99
+    ],
+    [
+      "bought this",
+      -1.705
+    ],
+    [
+      "these",
+      -1.279
+    ],
+    [
+      "purchased",
+      -1.261
+    ],
+    [
+      "update",
+      -1.22
+    ],
+    [
+      "but",
+      -1.188
+    ],
+    [
+      "great",
+      -1.096
+    ],
+    [
+      "after",
+      -1.035
+    ],
+    [
+      "only",
+      -1.033
+    ],
+    [
+      "work",
+      -1.004
+    ],
+    [
+      "again",
+      -0.99
+    ],
+    [
+      "works great",
+      -0.982
+    ],
+    [
+      "ordered",
+      -0.971
+    ],
+    [
+      "all the",
+      -0.963
+    ],
+    [
+      "return",
+      -0.896
+    ],
+    [
+      "because",
+      -0.865
+    ],
+    [
+      "they",
+      -0.845
+    ],
+    [
+      "though",
+      -0.845
+    ],
+    [
+      "purchased this",
+      -0.812
+    ],
+    [
+      "note",
+      -0.793
+    ],
+    [
+      "had",
+      -0.792
+    ],
+    [
+      "got",
+      -0.781
+    ],
+    [
+      "it for",
+      -0.769
+    ],
+    [
+      "run",
+      -0.769
+    ],
+    [
+      "then the",
+      -0.762
+    ],
+    [
+      "off",
+      -0.76
+    ],
+    [
+      "pro",
+      -0.732
+    ],
+    [
+      "months",
+      -0.729
+    ],
+    [
+      "the best",
+      -0.729
+    ],
+    [
+      "went",
+      -0.727
+    ],
+    [
+      "mine",
+      -0.726
+    ],
+    [
+      "charge",
+      -0.721
+    ],
+    [
+      "get",
+      -0.721
+    ],
+    [
+      "have not",
+      -0.719
+    ],
+    [
+      "buy",
+      -0.719
+    ],
+    [
+      "some",
+      -0.713
+    ],
+    [
+      "life",
+      -0.708
+    ],
+    [
+      "little",
+      -0.708
+    ],
+    [
+      "was looking",
+      -0.693
+    ],
+    [
+      "so far",
+      -0.686
+    ]
+  ],
+  "watchlist": {
+    "vine": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "sample": {
+      "pos_rows": 3,
+      "neg_rows": 5,
+      "rank": 18899
+    },
+    "samples": {
+      "pos_rows": 0,
+      "neg_rows": 2,
+      "rank": null
+    },
+    "exchange": {
+      "pos_rows": 9,
+      "neg_rows": 17,
+      "rank": 60131
+    },
+    "unbiased": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "disclosure": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "disclaimer": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "complimentary": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "free": {
+      "pos_rows": 135,
+      "neg_rows": 121,
+      "rank": 14818
+    },
+    "honest": {
+      "pos_rows": 31,
+      "neg_rows": 26,
+      "rank": 1721
+    },
+    "discount": {
+      "pos_rows": 3,
+      "neg_rows": 0,
+      "rank": 10979
+    },
+    "discounted": {
+      "pos_rows": 0,
+      "neg_rows": 2,
+      "rank": null
+    },
+    "provided": {
+      "pos_rows": 94,
+      "neg_rows": 78,
+      "rank": 366
+    },
+    "sent": {
+      "pos_rows": 29,
+      "neg_rows": 43,
+      "rank": 61509
+    },
+    "received": {
+      "pos_rows": 130,
+      "neg_rows": 143,
+      "rank": 61448
+    },
+    "courtesy": {
+      "pos_rows": 0,
+      "neg_rows": 1,
+      "rank": null
+    },
+    "review": {
+      "pos_rows": 347,
+      "neg_rows": 275,
+      "rank": 14
+    },
+    "reviews": {
+      "pos_rows": 138,
+      "neg_rows": 200,
+      "rank": 63703
+    },
+    "reviewer": {
+      "pos_rows": 44,
+      "neg_rows": 20,
+      "rank": 416
+    },
+    "opinion": {
+      "pos_rows": 88,
+      "neg_rows": 65,
+      "rank": 344
+    },
+    "opinions": {
+      "pos_rows": 3,
+      "neg_rows": 4,
+      "rank": 43524
+    },
+    "feedback": {
+      "pos_rows": 22,
+      "neg_rows": 25,
+      "rank": 58747
+    },
+    "compensated": {
+      "pos_rows": 1,
+      "neg_rows": 2,
+      "rank": 32186
+    },
+    "purposes": {
+      "pos_rows": 49,
+      "neg_rows": 32,
+      "rank": 3142
+    },
+    "evaluation": {
+      "pos_rows": 3,
+      "neg_rows": 2,
+      "rank": 16328
+    },
+    "manufacturer": {
+      "pos_rows": 78,
+      "neg_rows": 76,
+      "rank": 23633
+    },
+    "paid": {
+      "pos_rows": 42,
+      "neg_rows": 65,
+      "rank": 63229
+    },
+    "gratis": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    },
+    "promotion": {
+      "pos_rows": 0,
+      "neg_rows": 0,
+      "rank": null
+    }
+  },
+  "breakdown": {
+    "pairs matched by same_product": {
+      "rows": 790,
+      "auroc": 0.699
+    },
+    "val positives whose reviewer is NOT in train": {
+      "rows": 790,
+      "auroc": 0.699
+    }
+  },
+  "val_positives_reviewer_seen_in_train": 0,
+  "val_positives_reviewer_unseen": 395
+}

@@ -1,0 +1,96 @@
+{
+  "rows": 6740,
+  "audited": 6740,
+  "valid_answers": 6740,
+  "invalid_answers": 0,
+  "acquisition": {
+    "positives (free product)": {
+      "free_for_review": 33,
+      "bought": 89,
+      "other": 0,
+      "unstated": 3248
+    },
+    "negatives (paid)": {
+      "free_for_review": 17,
+      "bought": 1197,
+      "other": 17,
+      "unstated": 2139
+    }
+  },
+  "time_owned": {
+    "positives (free product)": {
+      "under_2_weeks": 167,
+      "2_weeks_to_3_months": 137,
+      "over_3_months": 35,
+      "unstated": 3031
+    },
+    "negatives (paid)": {
+      "under_2_weeks": 251,
+      "2_weeks_to_3_months": 222,
+      "over_3_months": 135,
+      "unstated": 2762
+    }
+  },
+  "has_later_update": {
+    "positives (free product)": {
+      "True": 137,
+      "False": 3233
+    },
+    "negatives (paid)": {
+      "True": 287,
+      "False": 3083
+    }
+  },
+  "flagged": {
+    "positive that says it was bought: check by hand": 89,
+    "negative that says it was free for review: labelled wrong": 17,
+    "positive whose disclosure survived the scrub": 33
+  },
+  "val_auroc": {
+    "all of val.csv": {
+      "pairs": 520,
+      "auroc": 0.7543,
+      "ci95": [
+        0.6955,
+        0.8004
+      ]
+    },
+    "all audited pairs": {
+      "pairs": 520,
+      "auroc": 0.7543,
+      "ci95": [
+        0.6955,
+        0.8004
+      ]
+    },
+    "negative confirmed bought": {
+      "pairs": 204,
+      "auroc": 0.9116,
+      "ci95": [
+        0.8657,
+        0.9403
+      ]
+    },
+    "no negative that says free_for_review": {
+      "pairs": 517,
+      "auroc": 0.7546,
+      "ci95": [
+        0.6949,
+        0.8004
+      ]
+    },
+    "neither review states how long it was owned": {
+      "pairs": 378,
+      "auroc": 0.7481,
+      "ci95": [
+        0.6742,
+        0.8015
+      ]
+    }
+  },
+  "agreement_with_hand_labels": {
+    "n": 200,
+    "acquisition": 197,
+    "time_owned": 200
+  }
+}

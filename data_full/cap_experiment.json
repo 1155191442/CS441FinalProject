@@ -1,0 +1,105 @@
+{
+  "settings": {
+    "model": "TfidfVectorizer(lowercase, ngram_range=(1,2), min_df=3, sublinear_tf=True) on title + ' . ' + text; LogisticRegression(C=1, max_iter=3000)",
+    "draws": 5,
+    "seed": 441,
+    "train_rows": 5700,
+    "val_rows": 1040,
+    "val_pairs": 520,
+    "val_reviewers": 212
+  },
+  "no_cap": {
+    "reviewers": 1176,
+    "max_per_reviewer": 71,
+    "share_top_10": 0.166,
+    "share_top_100": 0.482,
+    "train_pairs": 2850,
+    "val_auroc": 0.7543,
+    "val_auroc_ci95": [
+      0.6955,
+      0.8004
+    ],
+    "val_auroc_reviewers_with_1_to_4_positives": 0.6183,
+    "val_rows_reviewers_with_1_to_4_positives": 488
+  },
+  "caps": {
+    "10": {
+      "reviewers": 1176,
+      "max_per_reviewer": 10,
+      "share_top_10": 0.044,
+      "share_top_100": 0.355,
+      "train_pairs": 2288,
+      "reviewers_cut": 44,
+      "val_auroc_mean": 0.756,
+      "val_auroc_min": 0.7536,
+      "val_auroc_max": 0.7576,
+      "control_same_size_mean": 0.7504,
+      "control_min": 0.7465,
+      "control_max": 0.7554,
+      "val_auroc_reviewers_with_1_to_4_positives": 0.6402,
+      "control_reviewers_with_1_to_4_positives": 0.6127,
+      "cap_minus_no_cap": 0.0017,
+      "cap_minus_control": 0.0056,
+      "draw0_minus_no_cap_ci95": [
+        -0.007,
+        0.0171
+      ],
+      "draw0_minus_control_ci95": [
+        -0.0015,
+        0.0294
+      ]
+    },
+    "5": {
+      "reviewers": 1176,
+      "max_per_reviewer": 5,
+      "share_top_10": 0.025,
+      "share_top_100": 0.253,
+      "train_pairs": 1974,
+      "reviewers_cut": 78,
+      "val_auroc_mean": 0.7505,
+      "val_auroc_min": 0.7473,
+      "val_auroc_max": 0.7542,
+      "control_same_size_mean": 0.746,
+      "control_min": 0.7428,
+      "control_max": 0.7495,
+      "val_auroc_reviewers_with_1_to_4_positives": 0.6469,
+      "control_reviewers_with_1_to_4_positives": 0.6072,
+      "cap_minus_no_cap": -0.0038,
+      "cap_minus_control": 0.0044,
+      "draw0_minus_no_cap_ci95": [
+        -0.0222,
+        0.0131
+      ],
+      "draw0_minus_control_ci95": [
+        -0.0162,
+        0.0277
+      ]
+    },
+    "2": {
+      "reviewers": 1176,
+      "max_per_reviewer": 2,
+      "share_top_10": 0.013,
+      "share_top_100": 0.129,
+      "train_pairs": 1549,
+      "reviewers_cut": 200,
+      "val_auroc_mean": 0.7376,
+      "val_auroc_min": 0.7342,
+      "val_auroc_max": 0.7429,
+      "control_same_size_mean": 0.738,
+      "control_min": 0.7316,
+      "control_max": 0.7446,
+      "val_auroc_reviewers_with_1_to_4_positives": 0.6465,
+      "control_reviewers_with_1_to_4_positives": 0.5983,
+      "cap_minus_no_cap": -0.0167,
+      "cap_minus_control": -0.0003,
+      "draw0_minus_no_cap_ci95": [
+        -0.0436,
+        0.008
+      ],
+      "draw0_minus_control_ci95": [
+        -0.0331,
+        0.0291
+      ]
+    }
+  }
+}

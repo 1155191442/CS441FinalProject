@@ -126,7 +126,7 @@ def split_sentences(s: str) -> List[str]:
 # cues
 # --------------------------------------------------------------------------- #
 _GAP = r"[^.!?\n]"            # "anything inside this sentence"
-_RECV = (r"(?:receiv(?:ed|e|es|ing)|got|gotten|get|gets|getting|given|gave|sent|send|sending|"
+_RECV = (r"(?:rec(?:ei|ie|i)v(?:ed|e|es|ing)|rcvd|rec['\u2019]?d|got|gotten|get|gets|getting|given|gave|sent|send|sending|"
          r"provid(?:ed|e|es|ing)|suppl(?:ied|y|ies|ying)|offer(?:ed|s|ing)?|obtain(?:ed|ing)?|"
          r"furnish(?:ed|ing)?|shipped|mailed|gifted|handed)")
 _REVWORD = r"(?:review|reviewing|evaluat\w+|assess\w+|opinions?|feedback|thoughts|impressions?|testing|test)"
@@ -137,8 +137,26 @@ _ADJS = (r"(?:(?:my|our|an?|the|this|your|their|writing|providing|leaving|postin
 _NOT_SAMPLE = (r"(?!s?\s+(?:rates?|photos?|images?|pictures?|pics?|videos?|shots?|files?|clips?|"
                r"tracks?|songs?|music|sizes?|code|sounds?|audio|movies?|footage|pages?|prints?|"
                r"recordings?|data|text|documents?|projects?|apps?|settings?)\b)")
+# like _GAP, but a decimal point may sit inside it ("receive their M2 Bluetooth 2.1 Speaker for review")
+_GAPD = r"(?:[^.!?\n]|(?<=\d)\.(?=\d))"
+# "for review", but not the camera-playback sense ("for review on the LCD", "for review later")
+_FOR_REVIEW = (r"for\s+review\b(?!\s*(?:/|&|later\b|afterwards?\b"
+               r"|on\s+(?:the\s+|my\s+|a\s+|your\s+)?(?:lcd|screen|display|laptop|computer|pc|tv|monitor|camera|tablet|phone)\b"
+               r"|of\s+(?:the\s+|my\s+|your\s+)?(?:pictures?|pics?|photos?|images?|shots?|videos?|footage|clips?|recordings?)\b"
+               r"|and(?:\s*/\s*|\s+)or\b))")
 _COMPANY = (r"(?:manufacturer|vendor|seller|company|distributor|supplier|maker|sponsor|"
             r"amazon|folks|people|guys|team|rep|representative|merchant|retailer|brand)")
+
+# a receipt stated outright ("received", "was sent", "sent me"), for cues that would be too loose with "got"/"get"
+_RECVD = (r"(?:rec(?:ei|ie|i)ved|rcvd|rec['\u2019]?d|(?:was|were|been|got)\s+(?:sent|given|provided|supplied|offered)"
+          r"|(?:sent|gave|provided|supplied|offered|shipped|mailed)\s+(?:me|us))")
+# a gap that stays inside one clause: no comma and no "and I ..." between the receipt and its purpose
+_GAPC = r"(?:(?!\b(?:and|but|so|then|when|after|before|because|i|we)\b)[^.!?\n,;])"
+# "to" that states a purpose, not one that hangs off an adjective or verb ("excited to try it out")
+_FREE_TO = "".join(r"(?<!%s\s)" % w for w in (
+    "excited", "eager", "anxious", "wait", "decided", "wanted", "want", "chose", "able", "unable", "ready", "happy",
+    "glad", "time", "chance", "had", "have", "going", "began", "started", "just", "forward", "need", "needed", "got",
+    "waiting", "tried", "only", "is", "was", "order", "sure", "yet", "back", "how", "like", "love", "hard", "easy"))
 
 # The four pilot patterns, kept verbatim: the builder excludes negatives that
 # match them, so scrub() has to delete them from positives as well.
@@ -169,7 +187,7 @@ def _c(p):
     return re.compile(p, re.I)
 
 
-_RECV_STEMS = ("receiv", "got", "get", "given", "gave", "sent", "send", "provid", "suppl", "offer",
+_RECV_STEMS = ("receiv", "reciev", "reciv", "rcvd", "rec'd", "rec\u2019d", "recd", "got", "get", "given", "gave", "sent", "send", "provid", "suppl", "offer",
                "obtain", "furnish", "shipped", "mailed", "gifted", "handed")
 _COMPANY_STEMS = ("manufacturer", "vendor", "seller", "company", "distributor", "supplier", "maker",
                   "sponsor", "amazon", "folks", "people", "guys", "team", "rep", "merchant", "retailer", "brand")
@@ -194,10 +212,13 @@ CUES = [
     ("review_unit", "D", _c(
         r"\b(?:review|reviewers?|evaluation|eval|loaner|press|pre-?release|pre-?production|testers?|promotional|promo)\s+"
         r"(?:unit|sample|copy|copies|model|product|item|device|pair|piece|set|kit)s?\b"
-        r"|\b(?:test|demo)\s+(?:unit|sample)s?\b"
-        r"|\bsample\s+(?:unit|product|item|pair|copy|device)s?\b"),
+        r"|\b(?:test|demo)\s+(?:unit|sample|product|item|model)s?\b"
+        r"|\bsample\s+(?:unit|product|item|pair|copy|device)s?\b"
+        r"|\b(?:my|a|an|the|this|their)\s+review\s+(?:keyboard|mouse|headset|headphones?|earphones?|earbuds?|speakers?"
+        r"|charger|tablet|router)\b"),
      (("review", "eval", "loaner", "press", "release", "production", "tester", "promo", "test", "demo", "sample"),
-      ("unit", "sample", "copy", "copies", "model", "product", "item", "device", "pair", "piece", "set", "kit"))),
+      ("unit", "sample", "copy", "copies", "model", "product", "item", "device", "pair", "piece", "set", "kit",
+       "keyboard", "mouse", "headset", "headphone", "earphone", "earbud", "speaker", "charger", "tablet", "router"))),
     ("sample_received", "D", _c(
         r"\b" + _RECV + r"\b" + _GAP + r"{0,60}?\bsample" + _NOT_SAMPLE + r"s?\b"
         r"|\bsample" + _NOT_SAMPLE + r"s?\b" + _GAP + r"{0,40}?\b(?:provided|supplied|sent|received|given|furnished)\b"
@@ -208,18 +229,20 @@ CUES = [
         r"\b" + _RECV + r"\b" + _GAP + r"{0,80}?\b(?:for|to|so (?:that )?i (?:could|can|would|may|might))\s+"
         r"(?:me\s+to\s+|us\s+to\s+)?" + _ADJS +
         r"(?:review|reviewing|evaluat\w+|assessment|feedback|opinions?|testing"
-        r"|(?:test|try|use|check|play)(?: (?:it|them|this|these))?(?: out)?(?:,| and| &| then)+ (?:to )?(?:review|evaluat\w+|report|write))\b"),
+        r"|(?:test|try|use|check|play|take)(?: (?:it|them|this|these))?(?: out| home)?(?:,| and| &| then)+ (?:to )?(?:review|evaluat\w+|report|write))\b"),
      (_RECV_STEMS, ("review", "evaluat", "assessment", "feedback", "opinion", "testing", "report", "write"))),
     ("review_purposes", "D", _c(
         r"\b(?:review|reviewing|evaluation|testing|test) purposes?\b"
         r"|\bfor (?:the )?purposes? of\b" + _GAP + r"{0,40}?\b(?:review|evaluat|test)"),
      (("purpose",),)),
     ("asked_to_review", "D", _c(
-        r"\b(?:asked|invited|approached|contacted|selected|chosen|picked|opportunity|chance|privilege|pleasure|"
-        r"honou?r|lucky|fortunate|agreed|volunteered|offered)\b" + _GAP + r"{0,60}?\bto\s+"
-        r"(?:review|evaluate|(?:test|try)(?: (?:it|them|this|these))?(?: out)? and (?:review|evaluate))\b"),
-     (("asked", "invited", "approached", "contacted", "selected", "chosen", "picked", "opportunity", "chance",
-       "privilege", "pleasure", "honor", "honour", "lucky", "fortunate", "agreed", "volunteered", "offered"),
+        r"\b(?:asked|asking|invited|approached|contacted|selected|chosen|picked|opportunity|chance|privilege|pleasure|"
+        r"honou?r|lucky|fortunate|agree|agreed|agrees|volunteered|offered|chose)\b" + _GAP + r"{0,60}?\bto\s+"
+        r"(?:(?:[\w'\u2019]+\s+){1,4}?and\s+)?(?:review|evaluate)\b"
+        r"|\b(?:took|take|accepted|accept|got|received|had|jumped (?:at|on))\s+(?:the|an|their|this|that|his|her)\s+"
+        r"(?:offer|invitation)\b" + _GAP + r"{0,40}?\breview"),
+     (("asked", "asking", "invited", "offer", "invitation", "chose", "approached", "contacted", "selected", "chosen", "picked", "opportunity", "chance",
+       "privilege", "pleasure", "honor", "honour", "lucky", "fortunate", "agree", "volunteered", "offered"),
       ("review", "evaluate"))),
     ("courtesy_of", "D", _c(r"\b(?:courtesy|compliments) of\b"), (("courtesy of", "compliments of"),)),
     ("review_program", "D", _c(
@@ -265,6 +288,57 @@ CUES = [
         r"|\bcontacted by (?:the\s+)?(?:manufacturers?|sellers?|vendors?|compan(?:y|ies)|distributors?)\b"),
      (("sent", "provided", "supplied", "gave", "offered", "shipped", "mailed", "given", "receiv", "free to",
        "contacted by"),)),
+    # a receipt with its purpose or terms, in wordings the cues above miss: "received these to try out",
+    # "received this item from OXA to give it a review", "received this hub from Sharkk as a product test",
+    # "received it on the premise that I would give my opinion", "Product provided by Oxa."
+    ("received_to_try", "D", _c(
+        r"\b" + _RECVD + r"\b" + _GAPC + r"{0,60}?" + _FREE_TO + r"\bto\s+(?:try|test)(?:\s+(?:it|them|this|these))?\s+out\b"
+        r"|\b" + _RECVD + r"\b" + _GAPC + r"{0,80}?" + _FREE_TO + r"\bto\s+(?:give|write|do|post|leave|provide|share)\s+"
+        r"(?:it\s+|them\s+|this\s+|these\s+)?(?:a|an|my|our)\s+(?:[\w-]+\s+){0,2}?(?:review|opinions?|feedback)\b"
+        r"|\b" + _RECVD + r"\b" + _GAP + r"{0,80}?\bon\s+the\s+(?:premise|condition|understanding|agreement|promise|basis)\s+"
+        r"(?:that|of)\b" + _GAP + r"{0,60}?\b(?:review|opinions?|feedback)\b"
+        r"|\b" + _RECVD + r"\b" + _GAP + r"{0,80}?\bas\s+(?:a|an|part\s+of\s+(?:a|an|the|their|its|this))\s+"
+        r"(?:product\s+|beta\s+)?(?:test|testing|review|evaluation)\b"
+        r"|\bthank(?:s|ful|ing)?\b" + _GAP + r"{0,50}?\bfor\s+(?:a|an|the|this|these|my|sending|providing|giving|letting)\b"
+        + _GAP + r"{0,40}?\bto\s+(?:review|evaluate)\b"
+        r"|\b(?:came|come|comes)\s+across\s+my\s+desk\b"
+        r"|^\W*(?:this\s+|the\s+)?(?:product|item|unit)s?\s+(?:was\s+|were\s+)?(?:provided|supplied|furnished)\s+by\b"),
+     (("receiv", "reciev", "reciv", "rcvd", "rec'd", "rec\u2019d", "recd", "sent", "given", "provided", "supplied",
+       "offered", "gave", "shipped", "mailed", "furnished", "thank", "desk"),
+      ("out", "review", "opinion", "feedback", "test", "evaluat", "desk", "provided", "supplied", "furnished"))),
+    # being asked: "I was asked by Learning Resources to test out ...", "asked me to test these",
+    # "asked if I would also review their speaker", "asked about doing a review"
+    ("asked_to_test", "D", _c(
+        r"\b(?:was|were|been|got|am|being)\s+(?:[\w'\u2019]+\s+){0,2}?asked\b" + _GAP + r"{0,60}?\bto\s+"
+        r"(?:[\w'\u2019]+\s+)?(?:test|try|sample|review|evaluate)\b"
+        r"|\bask(?:ed|ing|s)?\s+(?:me|us)\s+to\s+(?:[\w'\u2019]+\s+)?(?:test|try|sample|review|evaluate)\b"
+        r"|\b(?:asked|inquired|enquired|wondered)\s+(?:me\s+|us\s+)?(?:if|whether)\s+(?:i|we)"
+        r"(?:\s+would|\s+could|['\u2019]d|\s+wanted|\s+want|\s+was|\s+were|\s+might)\b" + _GAP +
+        r"{0,40}?\b(?:review|evaluate|test|try)\b"
+        r"|\basked\s+about\s+(?:doing|writing|posting|getting)\s+(?:a|an|my)\s+(?:[\w-]+\s+)?review\b"
+        r"|(?:\b(?:not|never)|n['\u2019]?t)\s+(?:need|have|required|supposed)\s+to\s+review\b"
+        r"|\bhad\s+to\s+review\s+(?:it|this|them|these)\s+(?:within|in|by|before)\b"),
+     (("ask", "inquired", "enquired", "wondered", "need", "have", "had", "required", "supposed"),
+      ("test", "try", "sample", "review", "evaluate"))),
+    # phrases built on "for review" that need no receiving verb: "I accepted them for review",
+    # "this one came available for review", "was presented for review", "my 'for review' unit".
+    # Camera playback ("shows the shot for review on the LCD", "save it for review later") is left alone.
+    ("for_review", "D", _c(
+        r"[\"'\u2018\u201c]for\s+review[\"'\u2019\u201d]|\bfor-review\b"
+        r"|\b(?:came|come|comes|coming|became|become|popped|pops|popping|showed|shows|showing|turned|offered|presented"
+        r"|listed|appeared|appears|arrived|arrives)\s+(?:up\s+|in\s+|available\s+|along\s+|out\s+)?(?:\w+\s+){0,2}?" + _FOR_REVIEW +
+        r"|\b(?:up|in|on|on hand)\s+" + _FOR_REVIEW +
+        r"|\b(?:i|we)\s+(?:have|had|got|received)\s+" + _FOR_REVIEW +
+        r"|\b(?:products?|items?|units?|ones?)\s+available\s+" + _FOR_REVIEW +
+        r"|\b(?:accept\w*|select\w*|chose|chosen|choos\w+|pick(?:ed|ing)?|request\w*|order(?:ed|ing)?|grabb?ed|snagg?ed"
+        r"|claim(?:ed|ing)?|acquir\w+|obtain\w*|rec(?:ei|ie|i)v\w+|rcvd|rec['\u2019]?d|got|gotten|given|sent|provided"
+        r"|supplied|offered)\b" + _GAPD + r"{0,80}?\b" + _FOR_REVIEW +
+        r"|\b(?:have|had|has|having|saw|see|seeing|seen|with)\s+(?:this|these|it|them|the|a|an|one|two|my|mine)\s+"
+        r"(?:[\w.\"'-]+\s+){0,3}?" + _FOR_REVIEW +
+        r"|\b(?:products?|items?|units?|samples?|gadgets?|devices?|pairs?|copy|copies|models?|ones?|each|both|two|three)"
+        r"\s*,?\s+" + _FOR_REVIEW +
+        r"|\b(?:it|them|this|these|those|mine)\s+" + _FOR_REVIEW),
+     (("review",),)),
     # ---- hints ------------------------------------------------------------------------
     ("own_opinion", "H", _c(
         r"\b(?:opinions?|views?|thoughts|reviews?|words|statements?|conclusions?|impressions?|ratings?|comments|findings)\b"
@@ -320,14 +394,17 @@ CUES = [
         r"(?:sent|given|provided|supplied|offered|gifted|furnished|shipped|mailed)\b"
         r"|\b(?:was|were|been|is|are)\s+(?:kindly\s+|generously\s+|graciously\s+)?"
         r"(?:provided|supplied|furnished|sent|given|gifted)\s+(?:to (?:me|us)\b|by (?:the\s+)?" + _COMPANY + r"\b)"
-        r"|\b(?:provided|supplied|furnished|sent|given|gifted)\s+(?:to (?:me|us)\s+)?by (?:the\s+)?" + _COMPANY + r"\b"),
+        r"|\b(?:provided|supplied|furnished|sent|given|gifted)\s+(?:to (?:me|us)\s+)?by (?:the\s+)?" + _COMPANY + r"\b"
+        r"|\b(?:provided|supplied|furnished|gifted)\s+to\s+(?:me|us)\b"),
      (("sent", "shipped", "mailed", "supplied", "furnished", "gifted", "provided", "gave", "offered", "given"),)),
     ("received_from_company", "H", _c(
         r"\b(?:received|receive|got|obtained|getting|receiving)\b" + _GAP + r"{0,50}?\b(?:from|by|via|through|thru)\s+"
         r"(?:the\s+)?(?:\w+\s+)?" + _COMPANY + r"\b"),
      (("receive", "got", "obtained", "getting", "receiving"), _COMPANY_STEMS)),
     ("chance_to_try", "H", _c(
-        r"\b(?:opportunity|chance|privilege|pleasure)\s+(?:to|of)\s+(?:try|test|review|use|evaluat|check|sampl)\w*\b"),
+        r"\b(?:opportunity|chance|privilege|pleasure)\s+(?:to|of)\s+(?:try|test|review|use|evaluat|check|sampl)\w*\b"
+        r"|\bopportunity\s+review\b"
+        r"|\bopportunity\s+(?:came|arose|presented\s+itself)\b" + _GAP + r"{0,30}?\bto\s+(?:test|try|review|evaluate)\b"),
      (("opportunity", "chance", "privilege", "pleasure"),)),
     ("verified_purchase", "H", _c(r"\bverified\s+(?:amazon\s+)?(?:purchase|purchaser|buyer|owner)s?\b"), (("verified",),)),
     ("as_if_paid", "H", _c(
@@ -337,6 +414,23 @@ CUES = [
         r"\b(?:as|being|i am|i'm|i\u2019m|im)\s+(?:a|an|one of)\s+(?:\w+\s+){0,3}(?:reviewer|tester|evaluator|blogger|vlogger|youtuber)s?\b"
         r"|\btop[- ]?\d+[- ]?reviewer\b|\b(?:hall of fame|top) reviewer\b"),
      (("reviewer", "tester", "evaluator", "blogger", "vlogger", "youtuber"),)),
+    ("my_honest", "H", _c(
+        r"\b(?:my|our)\s+honest\s*,?\s*(?:[\w-]+\s+)?(?:opinions?|feelings?|experiences?|thoughts?|views?|assessment|review|take"
+        r"|impressions?)\b"
+        r"|\bafter\s+receiving\s*(?:,|and|&)\s*(?:testing|trying|using|reviewing)\b"
+        r"|\bgenerosity\b"
+        r"|\b(?:i|we)\s+(?:only\s+|do\s+|did\s+|also\s+)?(?:get|got)\s+to\s+keep\s+(?:it|them|this|these|the|my)\b"),
+     (("honest", "receiving", "generosity", "keep"),)),
+    ("not_paid", "H", _c(
+        r"\b(?:not|never)\s+(?:been\s+|being\s+)?paid\b" + _GAP + r"{0,30}?\b(?:for|to)\b" + _GAP +
+        r"{0,30}?\b(?:this|my|review|opinions?|do|write|say)\b"
+        r"|\b(?:no|not|nor|without(?:\s+any)?)\s+(?:\w+\s+){0,3}?affiliat\w+\b"),
+     (("paid", "affiliat"),)),
+    ("my_sample", "H", _c(
+        r"\b(?:my|our)\s+(?:particular\s+|own\s+)?sample" + _NOT_SAMPLE + r"s?\b"
+        r"|\b(?:the|this)\s+sample\s+(?:arrived|came)\b"
+        r"|\b(?:request(?:ed|ing)?|ask(?:ed|ing)?\s+for)\s+(?:a|an|my|the)\s+sample" + _NOT_SAMPLE + r"\b"),
+     (("sample",),)),
 ]
 
 USE_GATES = True       # test_scrub.py switches this off to prove the gates change nothing

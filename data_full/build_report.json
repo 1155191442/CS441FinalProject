@@ -1,0 +1,346 @@
+{
+  "args": {
+    "raw": "reviews_Electronics.json.gz",
+    "out": "data_full",
+    "ratio": 1,
+    "tol": 0.3,
+    "min_words": 30,
+    "val_frac": 0.15,
+    "holdout": 0.2,
+    "seed": 441,
+    "pick": "balanced",
+    "fallback": "separate",
+    "main_split": "reviewer",
+    "keep_pairs": "data_full/pairs.csv",
+    "cache": "pass1_full.pkl",
+    "reviewer_rule": "any-match",
+    "keep_residual_positives": false,
+    "keep_duplicate_texts": false,
+    "max_pos_per_reviewer": 0,
+    "workers": 4,
+    "chunk_lines": 4000,
+    "skip_checks": false
+  },
+  "n_reviews": 7824482,
+  "pilot_matches": {
+    "exch": 635,
+    "purpose": 1660,
+    "vine": 1723,
+    "loose": 4136
+  },
+  "pilot_matches_total": 8154,
+  "murky": 62622,
+  "tightened_matches": {
+    "vine": 1641,
+    "purpose": 1269,
+    "loose": 2362,
+    "exch": 611
+  },
+  "tightened_matches_total": 5883,
+  "tightened_by_pilot_pattern": {
+    "exch": {
+      "pilot": 635,
+      "kept": 612
+    },
+    "purpose": {
+      "pilot": 1660,
+      "kept": 1271
+    },
+    "vine": {
+      "pilot": 1723,
+      "kept": 1639
+    },
+    "loose": {
+      "pilot": 4136,
+      "kept": 2361
+    }
+  },
+  "positives_dropped_short_after_scrub": 37,
+  "positives_dropped_residual_pattern_after_scrub": 281,
+  "positives_dropped_duplicate_text": 19,
+  "positives_available": 5546,
+  "negative_pool_funnel": {
+    "all_reviews": 7824482,
+    "minus_pilot_pattern_matches": 8154,
+    "minus_murky": 62622,
+    "after_pattern_exclusions": 7753706,
+    "reviewers_with_a_positive": 1837,
+    "reviewers_with_any_pilot_match": 3844,
+    "reviewers_with_a_disclosure_grade_cue_only": 10383,
+    "removed_by_reviewer_rule_any_match(reviewer has >=1 pilot match)": 60031,
+    "removed_by_reviewer_rule_literal(reviewer has >=1 final positive)": 44181,
+    "removed_by_reviewer_rule_applied(any-match)": 60031,
+    "removed_disclosure_grade_cue(not a pilot match)": 10985,
+    "removed_residual_after_scrub": 2,
+    "removed_under_min_words_after_scrub": 2270536,
+    "removed_same_text_as_a_positive": 17,
+    "negative_pool": 5412135,
+    "negative_pool_with_hint_removed_by_scrub": 129322
+  },
+  "kept_from_previous_build": {
+    "pairs_file": "data_full/pairs.csv",
+    "previous_pairs": 5629,
+    "pairs_kept": 5511,
+    "pairs_not_kept": {
+      "positive is no longer a usable positive": 88,
+      "negative is no longer in the negative pool": 25,
+      "lengths no longer within tolerance": 4,
+      "same text as another row": 1
+    }
+  },
+  "pairs": 5546,
+  "pairs_same_product": 3893,
+  "pairs_fallback_promo_product": 1639,
+  "pairs_fallback_any_product": 14,
+  "positives_unmatched_dropped": 0,
+  "positives_with_fewer_than_ratio_negatives": 0,
+  "positives_final": 5546,
+  "positives_final_by_source": {
+    "vine": 1515,
+    "purpose": 1218,
+    "loose": 2260,
+    "exch": 553
+  },
+  "positive_asins_with_no_eligible_negative_at_all": 180,
+  "split_groups": {
+    "product_groups": 951,
+    "largest_group_rows": 342,
+    "groups_kept_on_their_previous_side": 949,
+    "new_groups": 2,
+    "groups_with_products_from_both_previous_sides": 0
+  },
+  "reviewer_split": {
+    "holdout": 0.2,
+    "seed": 441,
+    "separate_negative_authors": false,
+    "pairs_in": 3893,
+    "pairs_train_strict": 2850,
+    "pairs_val_strict": 520,
+    "pairs_left_out": 523,
+    "rows_train_strict": 5700,
+    "rows_val_strict": 1040,
+    "val_share_of_rows": 0.1543,
+    "positive_reviewers_train": 1176,
+    "positive_reviewers_val": 212,
+    "positive_reviewers_in_both": 0,
+    "products_train": 1492,
+    "products_val": 448,
+    "products_in_both": 0,
+    "val_pairs_whose_negative_author_also_wrote_a_train_negative": 66,
+    "share_of_positives_by_reviewer_size": {
+      "1": {
+        "all": 0.262,
+        "val_strict": 0.235
+      },
+      "2-4": {
+        "all": 0.228,
+        "val_strict": 0.215
+      },
+      "5-9": {
+        "all": 0.109,
+        "val_strict": 0.127
+      },
+      "10-24": {
+        "all": 0.186,
+        "val_strict": 0.163
+      },
+      "25+": {
+        "all": 0.215,
+        "val_strict": 0.26
+      }
+    }
+  },
+  "positives_left_out_by_reviewer_cap": 0,
+  "files": {
+    "train.csv": 5700,
+    "val.csv": 1040,
+    "fallback.csv": 3306,
+    "train_product_split.csv": 6606,
+    "val_product_split.csv": 1180
+  },
+  "splits": {
+    "train": {
+      "rows": 5700,
+      "products": 1492,
+      "positive": {
+        "n": 2850,
+        "word_count": {
+          "n": 2850,
+          "mean": 258.0,
+          "min": 30,
+          "p25": 129,
+          "median": 208,
+          "p75": 328,
+          "p90": 483,
+          "max": 3058
+        },
+        "rating_share": {
+          "1": 0.022,
+          "2": 0.04,
+          "3": 0.077,
+          "4": 0.263,
+          "5": 0.597
+        },
+        "rating_mean": 4.37,
+        "year_share": {
+          "2003": 0.0,
+          "2006": 0.0,
+          "2007": 0.001,
+          "2008": 0.008,
+          "2009": 0.016,
+          "2010": 0.043,
+          "2011": 0.094,
+          "2012": 0.149,
+          "2013": 0.357,
+          "2014": 0.331
+        },
+        "rows_where_scrub_removed_something": 2850,
+        "mean_words_removed": 20.0
+      },
+      "negative": {
+        "n": 2850,
+        "word_count": {
+          "n": 2850,
+          "mean": 252.8,
+          "min": 30,
+          "p25": 127,
+          "median": 204,
+          "p75": 320,
+          "p90": 481,
+          "max": 2348
+        },
+        "rating_share": {
+          "1": 0.08,
+          "2": 0.061,
+          "3": 0.109,
+          "4": 0.254,
+          "5": 0.496
+        },
+        "rating_mean": 4.03,
+        "year_share": {
+          "2002": 0.0,
+          "2003": 0.0,
+          "2005": 0.0,
+          "2007": 0.0,
+          "2008": 0.008,
+          "2009": 0.011,
+          "2010": 0.031,
+          "2011": 0.077,
+          "2012": 0.129,
+          "2013": 0.314,
+          "2014": 0.428
+        },
+        "rows_where_scrub_removed_something": 148,
+        "mean_words_removed": 1.2
+      },
+      "source": {
+        "negative": 2850,
+        "purpose": 512,
+        "loose": 947,
+        "vine": 1075,
+        "exch": 316
+      },
+      "match_type": {
+        "same_product": 2850
+      }
+    },
+    "val": {
+      "rows": 1040,
+      "products": 448,
+      "positive": {
+        "n": 520,
+        "word_count": {
+          "n": 520,
+          "mean": 299.1,
+          "min": 31,
+          "p25": 140,
+          "median": 237,
+          "p75": 392,
+          "p90": 573,
+          "max": 1637
+        },
+        "rating_share": {
+          "1": 0.027,
+          "2": 0.046,
+          "3": 0.088,
+          "4": 0.294,
+          "5": 0.544
+        },
+        "rating_mean": 4.28,
+        "year_share": {
+          "2008": 0.006,
+          "2009": 0.021,
+          "2010": 0.044,
+          "2011": 0.148,
+          "2012": 0.146,
+          "2013": 0.333,
+          "2014": 0.302
+        },
+        "rows_where_scrub_removed_something": 520,
+        "mean_words_removed": 21.4
+      },
+      "negative": {
+        "n": 520,
+        "word_count": {
+          "n": 520,
+          "mean": 293.3,
+          "min": 31,
+          "p25": 141,
+          "median": 235,
+          "p75": 379,
+          "p90": 572,
+          "max": 2018
+        },
+        "rating_share": {
+          "1": 0.088,
+          "2": 0.079,
+          "3": 0.092,
+          "4": 0.277,
+          "5": 0.463
+        },
+        "rating_mean": 3.95,
+        "year_share": {
+          "2008": 0.004,
+          "2009": 0.013,
+          "2010": 0.042,
+          "2011": 0.09,
+          "2012": 0.152,
+          "2013": 0.34,
+          "2014": 0.358
+        },
+        "rows_where_scrub_removed_something": 28,
+        "mean_words_removed": 1.3
+      },
+      "source": {
+        "negative": 520,
+        "purpose": 92,
+        "vine": 217,
+        "loose": 185,
+        "exch": 26
+      },
+      "match_type": {
+        "same_product": 520
+      }
+    }
+  },
+  "pair_length_ratio_neg_over_pos": {
+    "mean": 0.9925,
+    "median": 1.0043,
+    "share_neg_shorter": 0.329,
+    "share_neg_longer": 0.514
+  },
+  "positives_in_train_val": 3370,
+  "positives_in_train_val_by_source": {
+    "purpose": 604,
+    "loose": 1132,
+    "vine": 1292,
+    "exch": 342
+  },
+  "positive_reviewers": {
+    "distinct": 1388,
+    "max_per_reviewer": 71,
+    "share_from_top_10": 0.147,
+    "share_from_top_100": 0.455
+  },
+  "seconds": 65.7
+}

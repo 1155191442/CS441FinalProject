@@ -1,128 +1,129 @@
 {
-  "n_train": 4818,
+  "split": "standard",
+  "n_train": 4816,
   "n_val": 850,
   "pos_rate_train": 0.5,
   "pos_rate_val": 0.5,
-  "length_only_auroc_val[word_count]": 0.5108,
-  "length_only_auroc_train[word_count]": 0.5065,
-  "length_only_auroc_val[log(word_count)]": 0.5108,
-  "length_only_auroc_train[log(word_count)]": 0.5065,
+  "length_only_auroc_val[word_count]": 0.5107,
+  "length_only_auroc_train[word_count]": 0.5066,
+  "length_only_auroc_val[log(word_count)]": 0.5107,
+  "length_only_auroc_train[log(word_count)]": 0.5066,
   "tfidf_lr": {
     "settings": "TfidfVectorizer(lowercase, ngram_range=(1,2), min_df=3, sublinear_tf=True) on title + ' . ' + text; LogisticRegression(C=1, max_iter=3000)",
-    "n_features": 73167,
-    "val_auroc": 0.7471,
+    "n_features": 73145,
+    "val_auroc": 0.7473,
     "train_auroc": 0.9826,
-    "val_precision_at_0.5": 0.6908,
-    "val_recall_at_0.5": 0.6518
+    "val_precision_at_0.5": 0.6849,
+    "val_recall_at_0.5": 0.6494
   },
   "top_positive_features": [
     [
       "included",
-      1.313
+      1.355
     ],
     [
       "tablets",
-      1.15
+      1.156
+    ],
+    [
+      "headphones",
+      1.134
     ],
     [
       "inches",
       1.132
     ],
     [
-      "headphones",
-      1.107
-    ],
-    [
       "easy",
-      1.055
+      1.082
     ],
     [
       "micro",
-      1.05
+      1.051
     ],
     [
       "compact",
-      1.047
-    ],
-    [
-      "impressive",
-      1.027
-    ],
-    [
-      "overall",
-      1.012
+      1.046
     ],
     [
       "wireless",
-      1.005
+      1.021
+    ],
+    [
+      "overall",
+      1.019
+    ],
+    [
+      "impressive",
+      1.006
     ],
     [
       "port",
-      0.972
+      0.977
     ],
     [
       "micro usb",
-      0.966
+      0.968
     ],
     [
       "is great",
-      0.964
+      0.967
     ],
     [
       "installation",
-      0.961
+      0.96
     ],
     [
       "both",
-      0.934
+      0.935
+    ],
+    [
+      "bluetooth",
+      0.908
     ],
     [
       "hand",
-      0.903
+      0.902
+    ],
+    [
+      "set",
+      0.895
     ],
     [
       "recommend it",
       0.89
     ],
     [
-      "bluetooth",
-      0.889
-    ],
-    [
       "our",
-      0.876
+      0.874
     ],
     [
       "review",
-      0.871
-    ],
-    [
-      "that is",
-      0.869
+      0.864
     ],
     [
       "given",
       0.862
     ],
     [
-      "set",
+      "that is",
       0.859
     ],
     [
       "black",
-      0.85
-    ],
-    [
-      "using",
-      0.843
-    ],
-    [
-      "computer",
-      0.835
+      0.849
     ],
     [
       "storage",
-      0.821
+      0.84
+    ],
+    [
+      "using",
+      0.837
+    ],
+    [
+      "computer",
+      0.83
     ],
     [
       "fire",
@@ -130,81 +131,81 @@
     ],
     [
       "he",
-      0.801
+      0.804
     ],
     [
       "lightning",
       0.798
     ],
     [
-      "usb ports",
-      0.79
+      "can be",
+      0.793
     ],
     [
-      "can be",
-      0.787
+      "usb ports",
+      0.791
     ],
     [
       "an",
-      0.779
-    ],
-    [
-      "husband",
-      0.775
+      0.789
     ],
     [
       "ports",
-      0.77
+      0.787
     ],
     [
       "similar",
       0.768
     ],
     [
-      "the sound",
-      0.76
-    ],
-    [
       "this is",
-      0.756
+      0.761
     ],
     [
-      "simple",
-      0.753
+      "husband",
+      0.758
+    ],
+    [
+      "easy to",
+      0.755
     ],
     [
       "ipod",
-      0.747
+      0.749
+    ],
+    [
+      "simple",
+      0.749
     ]
   ],
   "top_negative_features": [
     [
       "bought",
-      -3.321
+      -3.312
     ],
     [
       "bought this",
-      -1.918
+      -1.907
     ],
     [
       "purchased",
-      -1.628
+      -1.627
     ],
     [
       "update",
-      -1.318
+      -1.326
     ],
     [
       "these",
-      -1.177
+      -1.175
     ],
     [
       "work",
-      -1.143
+      -1.141
     ],
     [
       "ordered",
-      -1.123
+      -1.122
     ],
     [
       "again",
@@ -212,18 +213,22 @@
     ],
     [
       "they",
-      -1.027
+      -1.005
     ],
     [
       "only",
-      -1.006
+      -1.002
+    ],
+    [
+      "get",
+      -0.986
     ],
     [
       "purchased this",
       -0.984
     ],
     [
-      "get",
+      "after",
       -0.982
     ],
     [
@@ -231,112 +236,108 @@
       -0.976
     ],
     [
-      "after",
-      -0.966
+      "but",
+      -0.97
     ],
     [
       "got",
-      -0.958
-    ],
-    [
-      "but",
-      -0.952
+      -0.955
     ],
     [
       "when",
-      -0.949
-    ],
-    [
-      "great",
-      -0.921
+      -0.934
     ],
     [
       "all the",
-      -0.917
+      -0.927
+    ],
+    [
+      "great",
+      -0.925
     ],
     [
       "had",
-      -0.884
+      -0.882
     ],
     [
       "went",
-      -0.859
-    ],
-    [
-      "back",
-      -0.859
+      -0.857
     ],
     [
       "the best",
-      -0.858
+      -0.851
+    ],
+    [
+      "back",
+      -0.849
     ],
     [
       "buy",
-      -0.844
-    ],
-    [
-      "problem",
-      -0.823
+      -0.816
     ],
     [
       "right",
-      -0.82
+      -0.807
     ],
     [
-      "some",
-      -0.774
+      "problem",
+      -0.796
     ],
     [
-      "now",
+      "wear",
       -0.767
     ],
     [
       "little",
-      -0.766
+      -0.765
+    ],
+    [
+      "some",
+      -0.76
+    ],
+    [
+      "so far",
+      -0.757
     ],
     [
       "was looking",
-      -0.756
-    ],
-    [
-      "wear",
-      -0.754
+      -0.757
     ],
     [
       "return",
-      -0.753
+      -0.751
     ],
     [
-      "second",
-      -0.752
+      "now",
+      -0.75
     ],
     [
       "note",
       -0.749
     ],
     [
-      "so far",
+      "off",
       -0.748
-    ],
-    [
-      "phone",
-      -0.748
-    ],
-    [
-      "mine",
-      -0.745
     ],
     [
       "got this",
-      -0.745
-    ],
-    [
-      "off",
       -0.744
     ],
     [
+      "phone",
+      -0.743
+    ],
+    [
+      "second",
+      -0.742
+    ],
+    [
       "problems",
-      -0.738
+      -0.727
+    ],
+    [
+      "mine",
+      -0.723
     ]
   ],
   "watchlist": {
@@ -348,7 +349,7 @@
     "sample": {
       "pos_rows": 3,
       "neg_rows": 5,
-      "rank": 57278
+      "rank": 57285
     },
     "samples": {
       "pos_rows": 0,
@@ -358,7 +359,7 @@
     "exchange": {
       "pos_rows": 11,
       "neg_rows": 19,
-      "rank": 66487
+      "rank": 66434
     },
     "unbiased": {
       "pos_rows": 0,
@@ -383,12 +384,12 @@
     "free": {
       "pos_rows": 154,
       "neg_rows": 131,
-      "rank": 19061
+      "rank": 19741
     },
     "honest": {
-      "pos_rows": 35,
+      "pos_rows": 36,
       "neg_rows": 31,
-      "rank": 839
+      "rank": 755
     },
     "discount": {
       "pos_rows": 3,
@@ -403,17 +404,17 @@
     "provided": {
       "pos_rows": 111,
       "neg_rows": 93,
-      "rank": 1855
+      "rank": 1885
     },
     "sent": {
       "pos_rows": 30,
       "neg_rows": 51,
-      "rank": 70096
+      "rank": 70012
     },
     "received": {
-      "pos_rows": 147,
+      "pos_rows": 146,
       "neg_rows": 163,
-      "rank": 72159
+      "rank": 72311
     },
     "courtesy": {
       "pos_rows": 1,
@@ -421,34 +422,34 @@
       "rank": null
     },
     "review": {
-      "pos_rows": 388,
-      "neg_rows": 322,
-      "rank": 20
+      "pos_rows": 384,
+      "neg_rows": 319,
+      "rank": 21
     },
     "reviews": {
       "pos_rows": 151,
-      "neg_rows": 226,
-      "rank": 72874
+      "neg_rows": 227,
+      "rank": 72896
     },
     "reviewer": {
       "pos_rows": 45,
-      "neg_rows": 27,
-      "rank": 228
+      "neg_rows": 26,
+      "rank": 204
     },
     "opinion": {
-      "pos_rows": 98,
+      "pos_rows": 97,
       "neg_rows": 76,
-      "rank": 274
+      "rank": 305
     },
     "opinions": {
       "pos_rows": 3,
       "neg_rows": 5,
-      "rank": 54523
+      "rank": 54533
     },
     "feedback": {
       "pos_rows": 25,
       "neg_rows": 29,
-      "rank": 67041
+      "rank": 67074
     },
     "compensated": {
       "pos_rows": 1,
@@ -458,22 +459,22 @@
     "purposes": {
       "pos_rows": 57,
       "neg_rows": 37,
-      "rank": 431
+      "rank": 425
     },
     "evaluation": {
       "pos_rows": 4,
-      "neg_rows": 4,
-      "rank": 43628
+      "neg_rows": 3,
+      "rank": 35254
     },
     "manufacturer": {
       "pos_rows": 82,
       "neg_rows": 86,
-      "rank": 66646
+      "rank": 66721
     },
     "paid": {
-      "pos_rows": 46,
+      "pos_rows": 45,
       "neg_rows": 78,
-      "rank": 71253
+      "rank": 71694
     },
     "gratis": {
       "pos_rows": 0,
@@ -483,21 +484,21 @@
     "promotion": {
       "pos_rows": 2,
       "neg_rows": 2,
-      "rank": 25756
+      "rank": 25817
     }
   },
   "breakdown": {
     "pairs matched by same_product": {
       "rows": 850,
-      "auroc": 0.7471
+      "auroc": 0.7473
     },
     "val positives whose reviewer also has train positives": {
       "rows": 664,
-      "auroc": 0.78
+      "auroc": 0.7801
     },
     "val positives whose reviewer is NOT in train": {
       "rows": 186,
-      "auroc": 0.6315
+      "auroc": 0.6317
     }
   },
   "val_positives_reviewer_seen_in_train": 332,

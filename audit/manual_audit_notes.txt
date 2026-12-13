@@ -1,0 +1,1148 @@
+170 starts with 'That being said, I always try to be fair, honest and objective in my reviews.' -> a disclosure sentence was removed before it
+256 ends with 'This has no bearing on my opinion or feedback that has been written here.' -> scrub seam (disclosure removed)
+317 starts 'Now that that is out of the way I will say' -> seam
+319 'before I buy one for myself', 'I don't think I'd buy this product for $59' -> implies not bought (unstated)
+324 starts 'And I was right!' -> seam
+356 'customer service is also top-notch. I did so, and mentioned that the case had a minor defect' -> seam (request to review removed)
+382 'when I was presented with this offer I decided to give it a try' -> suggestive, not explicit (unstated)
+392 'The review is supposed to come quickly.' -> Vine-like hint (unstated)
+393 'This was a real treat to get this.' + would wait for price drop before buying a second -> hint (unstated)
+397 'That is how I came to own these Beats...otherwise I seriously doubt I could have been able to purchase them' -> seam, implies not bought
+411 ends 'I have no interest, financial or otherwise, in the company or its employees.' (affiliation hint survives scrub)
+419 starts 'That bag is serviceable' -> seam
+453 ends with author signature 'Shawn Kovacich Author and Creator of numerous books' (promo signature)
+473 'I have since purchased a second product ... for my friend' -> bought per another-one rule, though first unit unclear
+491 'I recently had the opportunity to receive one of these projectors' -> Vine-like, not explicit (unstated)
+498 review is a reply email to Anker customer service, 'I plan on leaving a positive Amazon review'
+506 'I would not buy it myself' -> implies not bought (unstated)
+500 'I probably wouldn't purchase this again' -> implied only (unstated)
+521 ends 'This has no bearing on my opinion or feedback that has been written here.' (seam, same as 256)
+532 'I thought I'd buy it as well' -> intention only (unstated)
+533 starts "Song's April 10, 2014 reviews to be extremely helpful" -> seam
+531 'I'm glad I've got to try' hint
+549 'not often enough to justify purchasing my own projector' -> implies not bought (unstated)
+552 'because I did not have a receipt' -> suggestive of not bought (unstated)
+561 starts 'However, after having used it for a few days' -> seam
+566 starts 'Other than color, all other specifications should be the same.' -> seam
+565 OtterBox vs bought iBlason; OtterBox acquisition unstated
+583 starts "Here's my take on it." -> seam
+589 'had evaluated this ... I didn't chose this Martin Logan system' -> audition only (unstated)
+597 describes Anker Direct shipping + 'half the cost ... no-brainer' but no explicit buy verb (unstated)
+603 'I would readily pay full price for this cover' -> hint not paid (unstated)
+608 bought via 'getting my money back' (refund intent)
+631 FREE: 'me being given an opportunity to look at a cable without thinking about what I paid for it'; 'I don't have a financial stake'
+633 FREE leak: 'Did receive product as a free sample'
+645 starts 'my iPhone-addicted son.' -> seam
+652 starts 'And the timing was just perfect' -> seam; iPad gift is another item
+653 starts "Here's my take on it." -> seam
+658 'if I had the choice of paying for it or using a heavy duty baggie' -> implies not paid (unstated)
+684 starts "Here's my take on it:" -> seam
+687 starts 'That gave me a unique opportunity to compare the two!' -> seam
+688 starts 'This fact however, will in no way prejudice the comments' -> disclosure seam
+695 'Logitech S715i (which I purchased at my own expense)' -> contrast hints this one free (unstated)
+715 'I have been lucky to be able to test a few Sharkk products' hint (unstated)
+719 'This is our first tv from amazon' implied purchase only (unstated)
+724 starts 'But with that being said here is my review:' -> seam
+726 son 'just ordered a pair' (separate buyer); reviewer's own pair unstated; 'Headphones are one of those things I don't splurge on'
+739 starts '(Fear not. This is a legitimate review.' -> seam
+747 starts '...provides Toslink connectivity' -> seam
+759 'I was excited when I ordered this' but also 'I can't imagine paying $180 for this' -> labelled bought per rule; contradictory
+780 starts 'So that is the first info I will share with you' -> seam
+784 starts 'Well, they were not decent because they are AWESOME!' -> seam
+810 'He recommended going with a 90-watt power supply' -> seam (antecedent removed)
+817 title 'Monster Turbine Challenge Review' (program like k=216) but no explicit receipt cue in text -> unstated; 'they sent a few [tips] for me to try'
+836 starts with use-case list 'Marketing/sales reps at work' -> seam (intro removed)
+842 'it probably has already paid for itself' implied (unstated)
+846 FREE (program selection): 'I would like to thank UE for picking me!!!' (same style as Turbine Challenge k=216)
+859 'I have 3 computers ... so was glad to get these' Vine-like hint (unstated)
+867 'one I would certainly purchase' -> implies not bought (unstated)
+889 'clicked on "ship it to me" quickly' -> possibly Vine request UI; not explicit (unstated)
+893 'I wouldn't pay for it' (unstated)
+898 'I am not a Mac user, and I don't have an iHome system. It does.' -> seam
+911 ends 'I have no financial interest or business relationship with the manufacturer' (affiliation hint)
+915 'I ended up reviewing this device by mistake' -> review-program hint (unstated)
+918 starts 'OK, now on to the review.' -> seam; 'once I received it ... Sure, I'll be glad to give this a try'; 'previously wouldn't have spent money' -> strong free hint (unstated)
+921 'given the opportunity I definitely wanted to see' -> hint (unstated)
+938/940 end with stray 'Yes' (form artifact)
+939 starts 'But consider carefully if you do as it's NOT cheap' -> seam
+943 'Erb who prefers the Altec Lansing' -> scrub cut mid-word (seam)
+958 starts "I really like it. Here's why:" -> seam
+959 'I would not have gone this option otherwise' (price) -> hint not bought (unstated)
+964 'Not a real review unfortunately ... My mistake, maybe. No such luck' -> seam
+968 'Thank you very much Sharkk for another incredibly successful product!!' hint
+995 'my old (and paid for by me) Cisco-Linksys E2000' -> contrast, strong hint this one not paid (unstated)
+996 starts 'No problems at all.' -> seam
+1000 starts "Here's my take on them." -> seam; 'third Monster headphones/Earbuds I have reviewed'
+1015 starts 'Specifically, the three control buttons' -> seam
+1034 starts 'He hated it.' -> seam; 'I wouldn't have paid the current price for it' hint
+1035 '(As a webinar producer...) I got my teenager to weigh in on both' -> comparative review, seam
+1061 'If I'd purchased this headset I'd be torn' -> implies not purchased (unstated)
+1065 starts "And I'm glad I did" -> seam
+1076 'UPDATE: I received a second set of the Arctic S111' -> hint free (unstated)
+1077 ends 'If you are a verified real name member on amazon, you don't have to include that sentence in your review.' -> review-template leak
+1083 employer paid ('my company's money') -> bought
+1098 FREE: 'Thanks MaxBoost for sending me this battery pack.' + signature
+1113 FREE (implied by 'Another set of phones that I received free were the V-MODA') -> labelled free_for_review, borderline
+1124 'I have purchased all of my other Anker products' -> implies this one not purchased (unstated)
+1129 'Would I have paid $70 for these headphones? Probably not' -> hint (unstated)
+1142 'Really wishing now I had returned this product when I had the chance' -> counterfactual, unstated
+1143 'save yourself the time and energy of shipping this product back' -> implied return, unstated
+1147 disclosure survives: 'There was no expectation that I would provide a positive review, or any review at all for that matter.'
+1167 FREE: 'I actually received three chargers from Sabrent with mixed results.' (received from maker)
+1152 'took a chance ... The replacement was fine' -> purchase implied only (unstated)
+1184 'we'll be adding more iGo products to our home at our own cost' -> contrast, strong hint this one free (unstated)
+1190 starts 'This review is from: Uspeed USB 3.0 7 port Hub...' -> copied header
+1201 starts 'Is built of durable plastic' -> seam
+1207 FREE (solicited): 'I was contacted recently by a representative of a company called Tech Armor' ... 'more than happy to give their ... Kit a try'
+1209 STRONG HINT: 'Since I would not purchase a router at this price I seized the opportunity to receive this' (kept unstated, same as k=491)
+1211 starts 'You will need a SKYPE account' -> seam
+1213 ends 'This has no bearing on my opinion or feedback...' -> seam
+1224 starts 'As I speak, I am currently writing a review for the ANKER' -> promo tone
+1229 FREE leak: 'get my Maxboost 10000mAh battery pack in the mail as a free trial' (title FREE TRIAL)
+1230 starts "But I also give product's good and bad sides" -> seam
+1249 starts 'My review is fair and honest.' -> disclosure residue
+1253 'In order for me to review this item, I had to go old school' -> review-obligation hint
+1273 'Would I have paid $50 for it? No' hint
+1274 'I would not have bought this item' hint; text truncated (seam)
+1281 signature 'Ana Mardoll' (same as 888)
+1282/1283 start mid-thought ('It is important to recognize', 'That said, it works fine.') -> seams
+1293 STRONG HINT: 'upon requesting this item' (Vine request)
+1300 "I'd buy one." hypothetical -> hint not bought
+1310 STRONG HINT: 'I requested this, not really knowing what it was.' + signature 'Sean'
+1340 FREE: 'This is the free simple from VIPU programs.' (product-sample program)
+1329/1334 start mid-thought -> seams
+1331 copied header 'This review is from: Maxboost ...'
+1343 'there is no way that I'd pay their current asking price' hint
+1349 signature 'Natalie S.'
+1355 title 'Was a Gold Box Deal' implied purchase only (unstated)
+1384 'There was no risk for me to try it.' hint
+1399 FREE (borderline): 'Thank you both for extending to me this generous opportunity.'
+1400 starts 'There got that out of the way.' -> seam (disclosure removed)
+1403 'We got this for Christmas (December 2012)' -> other (gift), borderline
+1405 'we might not have thought it a worthwhile expenditure' hint
+1418 signature '~ Kort'; starts 'It was mailed with a very basic iPad Mini case' -> seam
+1419 "I'm glad I did so" -> antecedent removed (seam)
+1430 starts 'which is to see how the average person can handle these products' -> seam; 'when this item was offered' hint
+1435 'in all these courtesy reviews' -> hint that reviews are free
+1443 'I almost sent it back ... so I decided to keep it' implied purchase (unstated)
+1458 'I assume this does NOT come with the regular product.' -> reviewer got bundled drive, seam
+1467 starts "Here's why." -> seam
+1479 seam 'However, I would be quite hesitant of purchasing this at the current price' (sentence removed)
+1482 starts 'Now, I regret that I had to order the bulky expensive router' -> seam
+1491 'a third battery pack has become necessary' hint
+1496 STRONG HINT: 'when this opportunity came up, I immediately jumped on it'
+1498 'I received a 4 pack of screen protectors from myGearStore' (from seller; unstated)
+1509 starts 'However, after experiencing' -> seam; signature 'Jake Mohlman'
+1512 starts mid-sentence ('the Munitio NINES Tactical Earphones...') -> seam
+1520 expected wired keyboard, got wireless -> sent product mismatch hint
+1524 'I received this and the Case Logic DCB-309 ... for a side by side comparison' -> strong hint (unstated)
+1525/1527/1531/1532/1539/1543 start mid-thought -> seams (intro removed)
+1542 FREE: 'I recieved this keyboard and mouse combination from Anker'
+1550 starts 'That someone was correct: I love this thing.' -> seam (intro removed)
+1551 'looking forward to having a go with the Aerb keyboard' hint
+1558 signature 'Grady Harp, November 13' (prolific Vine reviewer) -> leak-ish identity seam
+1567 'I have not received a reply.' -> dangling seam
+1568 support sent missing j-hook + thumbscrews (unstated)
+1576 'To test drive this speaker system' hint
+1580 'I received a press release from Soundmatters'; 'The company don't want this unit to be reviewed.' seam
+1581 STRONG HINT: 'My previous Anker product was an ergonomic mouse which I paid for (not provided free)' -> contrast implies this one free (scrub residue)
+1583 signature 'RJB.'
+1593 'I'm excited that I have introduced a new product to a potential customer' hint; signature 'Joseph B. Hoyos'
+1595 FREE (borderline): 'I accepted their offer' right after scrub seam
+1604 hint: 'I got an Electron (15000 mA) usb battery for test.'
+1624 hint: 'I've not really been in the market for a camcorder ... once I received this item'
+1633 'Of them, I like this one the most.' -> seam (comparison intro removed)
+1638 STRONG HINT: 'If I were spending my hard-earned money on another case, it would not have been this case'; 'I felt that I owed this company ... a solid update'
+1640 STRONG HINT: 'I probably wouldn't have bought such an expensive pair myself'
+1650 Maxboost product
+1655 STRONG HINT (scrub residue): 'I was not required or compelled to write a positive review.'
+1656 starts 'By comparison, I already have a Medium version' -> seam
+1664 'the makers of the EasyAcc actually listened to my observations' hint; signature '-->> Brush your teeth, it's the law! <<'
+1668 'I took them up on their offer and this new unit' (replacement after complaint) -> unstated, sentence order seam
+1672 explicit anti-disclosure: 'I'm a real customer ..., not a volunteer and/or professional reviewer enjoying comped products'
+1679 seam: 'It looks elegant, in an executive way' with antecedent removed
+1681 hint 'wanted to see what a six mega-pixel web cam really looked like'
+1683 'Here's my take on it.' seam; 'give it a thorough test drive' hint
+1686 Maxboost product
+1715 signature 'Troy...'
+1718 'I would not buy it at that price' hint not bought
+1723 signature 'Reviewed by Betty Dravis, January 8, 2012 Author of award-winning ...' (Vine-style byline)
+1729 'I chose the item because' hint
+1730 STRONG HINT 'I was excited to review this item'; byline '**Reviewed by Tiff for New Age Mama.'
+1734 'Here it is:' seam
+1738 'I tested these out for a long time before writing this review' hint
+1740 'I did not want to be back in the same position as I was in before so declined it.' -> seam (antecedent removed)
+1750 FREE: 'When offered the mini keyboard featured here, I went for it.'; 'Review typed and posted online using the product.'
+1763 'the differences in the unit sent and the unit shown' hint
+1766 'I've tested quite a few batteries' hint
+1770 'Over the years I have tried and/or reviewed many different mouse devices.' hint
+1779 signature 'L.S. Allison retired Tech. and Systems Analyst...'
+1782 'I decided to give the Verso Artist Series cover a try' hint
+1783 signature '-1smileycat :-)'
+1791 starts 'However, after using the stylus' -> seam
+1792 byline 'DJ Dixon Lead Writer/Editor Hardware Department Go! Gaming Giant' (press reviewer)
+1796 starts 'The product was tested and reviewed by my geekier half, aka my husband.)' -> seam with unmatched paren
+1797 signature '- Jonathan Sabin' (twice)
+1808 starts "Happy to report that TP-LINK's worked great" -> seam
+1820 dangling 'but I have since changed my mind' -> seam
+1822 signature 'Michael L. Gooch'
+1828 starts 'But I have been using my new tablet stand' -> seam
+1838 first sentence fragment -> seam
+1839 STRONG HINT: "I've been fortunate to have received several mid-range headphones."
+1842 'Would I buy it? No' hint not bought
+1847 'I was excited to try this product' hint
+1852 'comparing this Altec Lansing system to what I have reviewed before' hint
+1858 STRONG HINT: 'give it away to reviewers to review'
+1885 'I was wrong.' without antecedent -> seam
+1890 seams: 'I figured it was a stripped-down version' and 'The blurb claims ...so what did I have to lose' (antecedents removed); prior-version review mention
+1906 hint: 'So I was excited when the TP-Link TL-WDR3500 router showed up.'
+1912 starts 'I also wanted to be able to store' -> seam; signature 'RJB.' (same reviewer as 1583)
+1913 'My family actually group-tested this product.' hint; 'This was posted for another review' (duplicate review)
+1916 signature 'Natalie S.'
+1924 'The company who provided the cable via Amazion is named BlueRigger' ... 'transacted with excellent service' (ambiguous, unstated)
+1951 STRONG HINT: 'While I usually don't review tech stuff, we needed new cables ... so I said yes.' (offer removed)
+1953 Maxboost product
+1967 boilerplate 'I have no financial interest or business relationship with the manufacturer, and this review represents my independent opinion' (Vine-style tail)
+1984 STRONG seam: 'I have endeavored to keep that fact from interfering with my review of this product.' (disclosure removed)
+1993 'I am a loyal ANKER customer' 
+2012 STRONG HINT: '(Yes, in real life, I would have returned it.)'
+2018 STRONG HINT: 'to get this review up in a timely manner I won't wait for that event' (review deadline)
+2046 'Here's my take on it.' seam
+2061 STRONG seam: 'I have tried to be objective in my evaluation of this headset.'
+2063 'after several months of testing out this product' hint
+2068 starts 'I also was concerned...' seam
+2078 signature 'Natalie S.' (same as 1916)
+2082 starts 'That being said I really like it.' seam
+2093 byline 'Reviewer: Clay Langland, Alaskan Apple Users Group Member' + company contact block (user-group review copy style)
+2106 signature 'Regards,Jim'
+2107 'This review is provided by my daughter.'
+2114 'hosted on my website with permission from Bolse' hint
+2115 seam: 'This might seem like a simple thing, but I have never had a company contact me' (antecedent removed)
+2128 STRONG seam: 'I then give reviews, and share my experience with others.'
+2133 starts 'None the less,' seam; 'I don't think I'd pay that much' hint not bought
+2135 'Here are some initial impressions.' seam
+2142 hint: 'we got about 25 over the last few months to test out'
+2144 'I would pay at least $100 for them if I had to' hint not bought; signature '-David'
+2146 FREE: 'Aerb (from whom I received it)'; also 'Aerb has emailed me'
+2151 signature 'Regards,DJ Dixon Go! Gaming Giant' (same as 1792)
+2155 signature '--Dennis Littrell, author of ...'
+2157 hint 'it wasn't until I received the Digital Matchstick'
+2159 'There were already hundreds of reviews ... Then I took a closer look' (possible seam)
+2173 starts 'I do have a hook for my keys by the door' seam
+2180 fragment 'a larger 32-Inch 720p 60-Hz LED HDTV' + 'TCL made a great first impression' -> seam
+2192 'I figured the one I cared less for, could be given away' (multiple bags to evaluate) hint
+2204 starts 'Two are brightly colored duct tape covers' -> seam (antecedent removed)
+2207 STRONG HINT: 'so I requested this cable.'
+2217 'At first I was hesitant about reviewing this product' hint
+2230 'Anker was interested in how else I use the Mini' (company contact) hint
+2233 'not sure that I'd be the type of person who would truly appreciate (or buy) headsets in this particular price range' hint not bought
+2238 signature 'Ana Mardoll'; 'So I was excited to try these foam tips.'
+2239 starts 'So this evening, I decided to sit down' seam
+2244 STRONG seam: 'With that out of the way, I must say' (disclosure removed)
+2252 FREE(program): 'an invitation to join their Power User program (which is where I got this)'
+2253 'When the Harmony showed up' + 'I don't know that I'd be quite ready to plunk down $500' hints
+2258 'I'm glad I did.' dangling seam
+2260 FREE: 'I did receive this headset free'
+2292 STRONG (scrub residue): 'I was not required or compelled to write a positive review.'
+2303 empty title + starts with product-name fragment -> seam
+2312 STRONG HINT: 'they may or may not fix it since I do not have proof of purchase'
+2314 starts 'Well! Unfortunately for me, it became quite an exercise in frustration!' -> seam
+2316 STRONG seam: 'If I thought the product was poor, I would say so.'
+2322 signature 'Family IT Guy'
+2328 STRONG seam: 'Also as usual I'll be absolutely candid about it below.'
+2331 signature DJ Dixon (3rd time)
+2333 dangling ')' after removed price sentence -> seam
+2334 signature 'Reynard 2014'
+2337 starts mid-sentence 'not realizing that that PC was so old' -> seam
+2343,2367 'Here's my take on it' seams; 2367 'I previously reviewed Logitech's corded MX400'
+2363 'after checking the price it would be worth the cost' hint not bought
+2384 byline '***Portion of review from New Age Mama.' (same blog as 1730)
+2393 signature 'CheersTJ'
+2408 'if I was going to spend $140 on an MP3 player, I would much rather go with the Apple' hint not bought
+2415 signature 'Ward'
+2397 Maxboost product
+2466 signature '~operabruin'
+2463 'Video Review located here' self-promo
+2477 'Then I received this InfiGear HDMI cable.' hint
+2479 STRONG HINT: 'I would probably have returned it if I'd bought it.'
+2483 signature 'Seth O'Brien, CP'; 'would absolutely consider purchasing one' hint not bought
+2487 empty title; trailing Kodak comparison with antecedent removed -> seam
+2491 STRONG HINT: 'I received several The Friendly Swede products at the same time'
+2495 'I would be willing to pay the asking price' hint not bought
+2496 'would I buy this? If money wasn't an issue...' hint not bought
+2505 starts with product-name fragment -> seam
+2509 'another Lowepro bag I have recently reviewed' hint
+2512 STRONG HINT: 'I took the opportunity to pick out one of these routers'
+2513 signature 'RJB.' (3rd)
+2497/1991 and 2518/2455 near-duplicate texts (same reviewer template across products)
+2526 STRONG HINT: 'If this was a purchase the remote issue might cause me to return it.'
+2531 STRONG seam: 'That being said, there is not a lot to say about this product.'
+2548 'they send you a wonderful ty letter after your purchase' (company follow-up)
+2551 'I couldn't believe we received the same product' hint
+2562 starts 'So this unit had to be put into service right away.' seam
+2565 signature '--kv5r'
+2573 starts 'Second, I've never used a tripod before.' -> 'First' sentence removed (likely disclosure) seam
+2581 starts 'The living space is at the back' seam
+2582 signature 'Venice, Florida'
+2586 FREE (Turbine Challenge again): 'I was one of the lucky selected'; signature 'Eric Nelson Wheatley Bassist from Don't Fear The Sun'
+2587,2591 seams: 'I decided to wait however', 'That having been said'
+2593 'I would probably NOT spend $50 for the product' hint not bought
+2612 'I questioned the negative reviews and decided to see for myself' hint
+2622 byline 'please visit the blog (Krazy Coupon Club)'
+2629 STRONG HINT: 'very much my taste whether I were paying or not'; 'would I pay the price currently asked? Probably not'
+2630 bought(borderline): bought several speakers to keep the best one, returning this one implied
+2634 seam 'With this product you could use some' truncated
+2638 starts 'a quality made product.' seam
+2640 'I know that's how it's supposed to get' refers to removed text, seam
+2642 'when I was examining this bag' hint
+2646 'I wouldn't endorse something I didn't truly love!' hint
+2647 'Sometimes I buy a device' habitual, left unstated
+2653 STRONG HINT beta tester ('I was a beta tester for this release'); signature 'kdparnell'
+2655 starts 'Here's why.' seam
+2657 Anker support offered replacement after review (not free_for_review)
+2658 FREE 'Thank you Anker for sending this product out to me.'
+2659 'Thank the SHARKK.' hint
+2664 seam 'This has no bearing on my opinion or feedback that has been written here.' (disclosure tail)
+2681 'Thank you for reading my review.'
+2692 STRONG HINT Aerb again, two mice ('The second mouse'), signature 'Ali Julia review'
+2697 'since receiving AfterShot Pro' hint
+2698 signature 'Ana Mardoll' (again)
+2700 starts 'Here are my observations.' seam
+2701 STRONG HINT 'I would definitely buy it' (counterfactual)
+2707 OTHER: sales-contest prize
+2716 Maxboost again ('Maxboost is a great company...customer service')
+2719 STRONG HINT 'Were I to buy this I'd get one of the other colors'
+2720 starts 'Here are my comments.' seam
+2653 is a NEGATIVE: beta tester for Corel Painter 12 -> possible free-product negative (left unstated)
+2742 starts 'The truth is, I was wrong --' seam
+2744 'power banks that I have tested' hint
+2747 'Thank you, RAVPOWER.' hint
+2750 bought(borderline): 'My choice was based on price and product reviews'
+2755 starts 'Here is why I like this.' seam
+2756 FREE: 'the offered item was Paparazzi Pink' + 'I may well end up buying one of my own'; starts mid-sentence seam
+2759 'Why? Well, because' seam
+2760 STRONG HINT 'we'd be happy to pay the six bucks it would cost to replace them'
+2767 signature 'Ana Mardoll' (3rd)
+2770 starts 'Just to set the stage.' seam
+2771 bought(borderline): 'decided to try it anyway, considering that the price was honest'
+2773 starts 'however the wall mount' seam
+2775 'Truth be told I'm not reviewing that claim' hint
+2777 'the cable sent to me' hint
+2778 STRONG HINT 'I reviewed it for its intended purposes'
+2781 'testing the unit' hint
+2786 'gave it a higher rating than it deserved. Now I know' seam
+2789 starts 'Now I'm a college student' seam
+2790 signature 'Steve'
+2795 'when I tested these speakers' hint
+2803 'Brainwavz earphones that I've tried' hint
+2805 'I got a dual port...take a chance' left unstated
+2807 'see if my initial review changes' hint
+2809 seam 'This has no bearing on my opinion or feedback that has been written here.' (same tail as 2664)
+2812 'I would buy it' hypothetical
+2816 seam: switches from Otterbox to 'It is fantastic!' (sentence removed)
+2818 seam 'However, I missed the automatic wake up cover. Its just what I needed.'; signature 'cheers,Todd'
+2824 byline 'complete review ... on our website'; 'to test how it would work' hint
+2826 STRONG HINT Vine-picking reference: 'goes to the members with the hawk eyes, perfect timing and quick fingers. They end up with the treadmills and Woodees'
+2827 signature 'Ana Mardoll' (4th)
+2834 'Here are my observations:' seam-like
+2838 starts 'I figured that a long trip like this' seam
+2840 'In my tests' hint
+2841 starts 'I've seen this router come with' seam
+2842 starts 'Here's my take on it.' seam
+2844 Maxboost again
+2850 signature 'Hank'
+2856 STRONG HINT 'recently received Pinnacle Studio 17'
+2858 STRONG HINT contrasts 'the unit I purchased' (other SHARKK model) with this one
+2861 'Thank you Artic!' hint
+2862 seam 'I finally decided to upgrade. That made it an easy decision.'
+2871 starts 'Here's my take on it:' seam (same opener as 2842)
+2875 STRONG HINT 'Would I buy them? That's a very tough call.'; signature 'ew'
+2881 seam: 'I'm not a Star Wars buff. Also, I thought...' (first reason removed)
+2883 'tendency to go into a lot of detail with my reviews' hint
+2887 'wanted to give it a fair chance' hint
+2888 signature 'Lawrence H. Bulk'
+2896 bought(borderline): 'attracted to the lifetime map updates. But it was a big mistake.'
+2898 STRONG HINT 'I explained to Seagate that I would be writing a review on the drive'; 'unable to return the drive to Amazon' (not applied as bought)
+2906 STRONG HINT 'reviewers who purchased this product... the unit I received'; 'I've recently reviewed another product'
+2911 'I was interested in this unit because' hint
+2915 'Admittedly, I was both trepidatious and ecstatic since' seam/hint
+2920 STRONG HINT 'I jumped at the chance to get these ... glad that I had the opportunity'; complains about Amazon rating system
+2929 'I have tested' hint
+2934 STRONG HINT/seam 'So a review could be performed albeit without the ability to test' (doesn't own a Zune)
+2936 starts 'I have tried to be objective about it.' seam
+2943 'Thanks, Winip!' hint
+2946 STRONG HINT 'If I lost these... how would I replace them? They're too expensive.'
+2958 starts 'Since then, I have used it' seam
+2960 bought implied (airport audio store, 'Just buy them on Amazon') but left unstated
+2965 Maxboost again; 'Thank you Maxboost for another great product!'
+2971 'This little guy shows up' hint
+2977 'many of the earphones I have reviewed' hint
+2980 starts 'Also know that I'm not an electrical engineer' seam
+2983 seam 'This has no bearing on my opinion or feedback that has been written here.' (3rd time, with 'happy with my purchase')
+2986 STRONG HINT 'the one sent to me ... anyone who pays full price'
+2992 starts lowercase 'if you are not planning' seam; 'please give me a good rating'
+2983 POSITIVE labelled bought + 'no bearing' tail (same spy-clock family as 2664) -> suspicious positive-bought
+3002 'Thanks to Amazon for requesting this review'
+3004 STRONG HINT 'both of which I paid for directly from Bose. Which brings me back to THIS Bose speaker.'
+3008 bought(borderline): 'research before settling on the LX195'
+3015 dig: 'a review of a tech product is considered a very good one when it contains no technical information'
+3017 STRONG HINT reviews two models at once ('unifying their reviews')
+3022 FREE 'I rarely accept such invitations, but I did here'; signature 'RJB.' (4th)
+3032 starts 'As noted, this 2.1 sound bar' seam
+3034 'the first one I have tested' hint
+3041 starts 'That said, it is exactly what I needed' seam
+3042 STRONG HINT pre-release: 'this item is actually not available on Amazon'; 'no price is listed'
+3065 bought(borderline): 'I chose the Logitech one based on the reviews'
+3068 starts 'What I mean by that is' seam
+3070 Monster Turbine family again ('When I first received my Monster Cable Pearl Turbines')
+3076 'I'm glad these were available' hint
+3077 STRONG HINT 'Would I buy this device ... (if I didn't already have the device in hand ;-) )'
+3083 several SHARKK mice bought; reviewed item ambiguous -> unstated
+3087 starts 'Actually, my husband' seam
+3090 'I have tried to be objective in my evaluation' seam (same as 2936)
+3091 bought(borderline): 'little risk to giving it a try, particularly since the price was right'
+3098 hint: other speakers 'bought', this one 'just received'
+3100 starts 'Well almost! My other review was for the S1.' seam; 'other earphones I tested'
+3101 bought(borderline): 'decided to try this mouse because it was inexpensive'
+3116 'Since I have it, I will keep it as a back-up' hint
+3119 STRONG HINT 'I would not pay the full almost $80 list price'
+3121 bought(borderline): 'went ahead and choose the Tsir' after price comparison
+3123 'a lot of them have passed through my hands' hint
+3129 STRONG HINT 'wouldn't have considered spending more than $20 ... now I'm very happy to own'
+3149 starts 'It was really tough for me to recommend it at that price.' seam
+3153 STRONG HINT 'if I were in the market to buy, I would look for a price point more around $600'
+3155 seam 'I only recommend products that I believe it and/or enjoy.'
+3159 'I went into this review with an open mind' hint
+3166 'I've tested a number of bluetooth headsets' hint
+3167 'Here's my take on it.' seam (3rd)
+3172 STRONG HINT 'I would definitely purchase a pair myself'
+3177 'This has no bearing on my opinion or feedback' tail (4th, spy camera)
+3181 starts 'In fact, it is rather small.' seam; signature 'Joseph B. Hoyos'
+3185 seam/tail 'I promised that my review is fair and honest.'
+3188 starts 'Given that his computer system...' + 'a great test' seam
+3196 STRONG HINT 'when presented with the opportunity to acquire a NETGEAR ... thrilled to give it a run'
+3205 hint: wishes he could return old cam and 'paid the extra $20'; signature '~Amy'
+3219 'put the PixelFlash through its paces' hint
+3223 NOTE: 'Unlike the other people who have reviewed this thing, I had to buy it for myself' (Bolse BT receiver; implies other reviewers got free units)
+3229 'This has no bearing on my opinion or feedback' tail (5th; GoPro kit, cf 2809)
+3237 'Charged for the first time since receiving it' hint
+3238 bought(borderline): 'able to replace the left and right channels with a set of these Orbs'
+3239 STRONG HINT 'Having used and reviewed the Airbender Air previously'
+3240 bought(borderline): 'decided to give their new flagship a try'
+3242 FREE-ish: '#ADReview' tag + blog byline (labelled free_for_review)
+3246 seam 'That experience compelled my to give a full five stars'
+3248 starts 'In that area,' seam
+3250 FREE: 'thankful that maxboost let me test it out' (Maxboost again)
+3251 trailing 'P.S.' seam (tail cut)
+3254 bought(borderline): 'When I first considered buying these speakers'
+3272 FREE 'The product did not cost me anything but my review is honest'
+3273 STRONG HINT 'for those who actually buy the item'
+3279 FREE(borderline): title 'Dead Sample', 'this sample' (rule: sample->free)
+3280 signature '73 Fred'
+3282 bought(borderline): 'decided it was time for a digital and chose the Lumix'
+3288 seam start 'Unfortunately, it has fallen short'; STRONG HINT 'a no-go if I had to shell out the money for it'
+3294 'I tested out this case' hint
+3295 bought(borderline): 'So I had to get something new.'
+3279 is NEGATIVE labelled free (borderline 'sample' wording; also mentions warranty with Amazon) -> weak mislabel candidate
+3306 bought(borderline): 'which is precisely why I have two of them, I thought the first was worth it'
+3321 signature '~Amy' (2nd, cf 3205)
+3324 'In order to test this USB drive' hint
+3340 'Fixed many of the issues from last generation case (Thank you!)' hint
+3344 STRONG HINT 'Under the normal forces if nature I would never consider a Windows machine'
+3345 bought(borderline): 'Settling on the 300'
+3346 bought(borderline): 'finally bit the bullet and got one'
+3347 signature '-->> Brush your teeth, it's the law! <<'
+3350 'the slimest USB I have reviewed to date' hint
+3351 bought(borderline): 'I may have gone with a different charger'
+3354 'paid a pretty penny for a professional installation' left unstated (marketing tone)
+3356 opener 'I really like this product. Here is why.' (same author family as 2720/2755)
+3359 STRONG HINT 'I would certainly not spend $200 on it'
+3361 STRONG HINT blogger, 'snatch ... away from the hubby to try out'
+3362 'contact me in my profile' (same as 2840)
+3366 starts 'so here goes:' seam
+3371 seam 'the data is at risk. and I'm more pleased than I expected' (sentence removed)
+3382 signature 'Stu A.Alaska'
+3390 'To test these headphones' hint
+3392 'this case came along, and I thought that I would try it' hint
+3402 STRONG HINT title '$20 Webcam for $110'; 'been wanting to buy a webcam ... Hooray!' (seam)
+3403 signature 'Joseph B. Hoyos' (2nd); seam 'It was a godsend'
+3404 FREE 'Thanks Inateck for sending me this case.'; signature 'Sidarta Tanu'
+3405 starts 'And unlike my old car charger' seam
+3414 signature '/Len'
+3417 STRONG HINT 'I am sorry to say that I could not evaluate this product'
+3421 signature 'Shawn Kovacich Author and Creator of numerous books and DVD's.'
+3430 'basing this review on my own review of the Netgear N300' hint
+3439 seam start 'But if I were to lose them, I would be willing to ... pay premium to replace them' hint
+3463 TEMPLATE REUSE: same text as 2938 ('I will come back in a month and update...', 'we are not paying Bose prices') - same reviewer, XBoom
+3466 'Thank you for reading my review.' author family (2681,3096,3216); 'happy with this purchase' -> bought
+3471 STRONG HINT 'I would contemplate returning it if it was my own purchase'
+3477 'I recently obtained the Corsair' (obtained), left unstated
+3482 signature 'Arelunde'
+3484 signature 'Big Bill'
+3485 starts 'Now, i have the 4 port hub' seam
+3488 NOTE 'unlike most people, this review isn't endorsed by Anker' (bought)
+3491 hint: 'previously bought the Airbender Pro' (this 2.0 not bought)
+3499 whole text in quotes (copied testimonial)
+3504 'third Verso cover ... we're test-running an assortment of Kindles' hint
+3506 FREE 'I appreciated their offer, but I didn't think THEY would appreciate my review'
+3524 bought(borderline): 'I decided to try the 1Byone. Not the least expensive'
+3525 bought(borderline): 'same features for 1/2 the price so I decided, why not'
+3528 starts 'The are just beautiful' seam
+3532 signature '......Rizzo'
+3534 'Here's my take on this case.' (4th)
+3536 'I recently tested' hint
+3543 title 'evaluation' hint
+3551 'This is my 16th Bluetooth speaker' hint
+3553 STRONG HINT 'Upon receiving the case, I was surprised that it is built by THULE'
+3558 signature 'E. M. Van Court'
+3562 seam 'headphones have always ended up being the answer. For a start, they plug right into my ears'
+3563 opener lists other New Trent products reviewed; 'takes feedback seriously' hint
+3564 Maxboost again 'very excited to try out the maxboost... Thanks maxboost!'
+3565 bought(borderline): 'went with a less expensive but very nice case'
+3566 STRONG HINT 'When I found out it cost four times that much I was aghast'
+3568 bought(borderline): 'wanted new earbuds so I chose these'
+3570 'nice to be able to test this card reader' hint
+3585 STRONG HINT 'came along at just the right time ... I had planned to purchase a small keyboard'
+3589 NOTE 'Like others that have actually purchased this' (bought)
+3602 'used several models of the Brainwavz earphones' hint
+3609 'tried a few wireless sharing devices like this' hint
+3611 hint 'To justify getting the product in the first place' (car lacks aux)
+3616 seam start 'Of course I was skeptical ... check this person out on Amazon to see if he was indeed legit' (seller contact implied)
+3619 seam 'Seagate offers a three year warranty with this, so take that for what it is worth' (durability sentence removed?)
+3622 starts 'Those were a Samsung Galaxy Note 3' seam
+3628 STRONG HINT 'Phillips could not replace due to the way it was obtained'
+3629 'third pair of Brainwaz headphones' hint
+3632 STRONG HINT 'swore I would never buy another Onkyo product. But ... I did end up having to spend some money before I could even set-up'
+3633 starts 'That being said,' seam
+3642 seam: build-quality text cut before 'Might return just in case'
+3649 'SO HAPPY to have purchased Unitek' (bought)
+3656 STRONG HINT 'Since I have to post my reviews within 30 days' (Vine rule)
+3667 'Haven't made use of it yet' hint
+3675 seam start 'But that one was more of a bag'; 'jumped at the chance to get a new cover' hint
+3676 byline 'I wrote a blog post on it'
+3680 signature '(from Stewart Jennison:)'
+3689 copy-paste artifact 'March 7, 2014 By Citizen John Edit Review Delete Review'
+3690 STRONG HINT 'Had I a choice, I would have selected black'; 'I doubt I'd purchase it at the current price'
+3701 STRONG HINT 'I've tested and reviewed many of these before this one'
+3706 seam start 'Secondly, I'm not to gaming' (first point removed); 'Looking at the other reviews, I noticed all Five Stars'
+3707 'When I got my hands on a SHARKK keyboard' hint
+3716 signature 'Arelunde' (2nd)
+3734 hint: other cameras 'bought', this one 'I just got'
+3742 signature 'Arelunde' (3rd)
+3746 STRONG HINT 'I got real lucky on a "first 20 respondents" deal'
+3750 STRONG HINT 'I was excited for the opportunity'
+3755 'The manufacturer contacted me about the above statement' hint
+3763 bought(borderline): 'I shopped around alittle and found ... one of the cheaper ones'
+3766 STRONG HINT 'I probably wouldn't buy this case myself'
+3768 signature 'Joseph B. Hoyos' (3rd); 'I can't wait to compare the two GPS's. Hopefully, the Magellan...' hint; seam 'I have been faithfully using it' (referent removed)
+3769 hint: compares with 'leather case that I purchased'; prefers that one
+3770 starts 'That said this is the first Harmony' seam
+3774 starts 'I soon found a use for it' seam
+3776 starts 'And so far... so GREAT!' seam; 'Thanks Mobee!!'
+3784 signature 'RJB.' (5th)
+3787 hint 'I forgot I even had it'
+3790 Maxboost (6th); 'previously bought the Maxboost 10000mAh'
+3797 hint 'jumped at the chance'
+3802 FREE? 'I hadn't even paid for the original defective unit. And I accepted his offer.' (replacement offered after review)
+3803 'Here are my observations' family
+3806 signature 'Five Stars and my Thumbs Up Award!'
+3808 hint: compares 3 streaming devices
+3819 'In response to my review the company emailed me'
+3820 STRONG-ish hint: had previous Airbender Mini, 'Upon opening the box'
+3822 hint 'So when I received this clock'
+3830 'Please browse through other reviews of mine.'
+3831 seam: orphan 'If so, then wow Seagate' (preceding sentence removed); bought borderline 'waste of money'
+3836 signature 'I hope this has been helpful!'
+3843 Maxboost (7th), negative-tone bought
+3845 hint 'pleased to take look at a replacement charger'
+3848 same author format as 3803 ('Here are my observations:Pros -+' ... 'Highly Recommended!')
+3850 signature 'Five Stars and my Thumbs Up!' (same as 3806)
+3851 seam: list jumps to 'stick with investing more money' (cons header removed)
+3853 SCRUB SEAM: starts 'Despite that kindness I'm absolutely candid below.' (disclosure removed, referent left)
+3863 signature 'Rizzo' (2nd)
+3864 signature 'Don Blankenship The Ozarks'
+3868 seam start 'Now why did I think that they were defective?'
+3870 same author as 3853 ('In summary,' title + bullets)
+3876 hint 'I didn't need it as I was perfectly content'
+3878 STRONG HINT 'OXA is a great company to work with, and their products make my blogging life a breeze!'
+3880 SEAM/hint 'It was good timing, as I had just upgraded to an iPhone 5S' (referent removed)
+3881 STRONG HINT 'I test and review a lot of electronic devices'
+3885 seam: displaced tail 'In fact, they seem to be a bit more rugged'
+3886 hint 'eagerly awaiting the release of this entry level Harmony to try out'
+3889 STRONG HINT 'after Douglas Moran has reviewed that product' (Vine reviewer cross-reference)
+3891 seam start 'More important than whistles.'
+3900 STRONG HINT 'would I pay the current priced for them? Probably not.'; signature 'Steve Ramm Anything Phonographic'
+3904 STRONG HINT 'if I'd had to pay for it, would have been well worth the price'
+3909 bought(borderline) 'purchase an additional device from this seller'
+3915 seam start 'Here's my take on it.'
+3918 hint: series reviewer ('Chapter One of this series')
+3920 hint 'The reason I selected this item'
+3925 STRONG HINT 'I was excited to receive this watch, because I was thinking about purchasing a basic watch'; 'After I posted my original review a customer service person promptly contacted me'
+3927 STRONG HINT 'I don't think I would have paid $40 for it'
+3932 'I ve been testing a lot of bluetooth headphones'
+3935 FREE explicit 'I did receive a free cable for this.' -> check scrub
+3936 signature 'Just so you know Great product' (same as 3705 'Just so you know Greta product')
+3940 Maxboost (8th), ad-like 'Great job Maxboost... go to their website'
+3950 'Ankor contacted me and sent a new unit' after review
+3962 seam start 'Here is why I like this.'
+3967 FREE (Vine-ish, in a fictional story) 'it was the UPS man with something from Amazon to review'
+3973 STRONG HINT 'Great tool for reviewers, like me'
+3974 STRONG HINT 'I don't know if I would have purchased it at the price'
+3975 hint 'copied from my recent Samsung review'
+3981 signature 'Natalie S.'
+3983 hint 'For trying out this case'; 'See my pictures in the customer images'
+3985 signature '- Arnie'
+3987 hint 'I was very excited to try this one'
+3989 bought(borderline) 'customers who recently ordered their products'
+3998 STRONG HINT / scrub residue 'I do not allow my paying for something or not change or color my reviews.'
+4001 STRONG HINT 'the product that I received is a demo version'
+4002 bought(borderline) 'Super strong purchase'; same author style as 3961 ('5/5 *****')
+3983 time corrected to unstated (year refers to the Dell netbook, not the case)
+4008 hint 'I took a look at the 32GB model'; same PROS/CONS/DESIGN/PERFORMANCE/CONCLUSION format as 3792
+4011 hint 'just as good as the one we hand picked ourselves in a physical store'
+4015 observations family ('Here are my observations' + 'Highly Recommended!'), cf 3803/3848
+4016 signature 'Arelunde' (4th)
+4017 STRONG HINT 'Amazon wants me to write a review before then' / 'Amazon requires my review' (Vine deadline)
+4022 STRONG HINT 'I also received the mini Y1 version'
+4027 SCRUB SEAM start 'However, I have not viewed any other reviews of this product in advance' (disclosure removed)
+4029 observations family 'Highly Recommended!'
+4034 Maxboost (9th)
+4035 SCRUB SEAM start 'We highly recommend it; here are our findings in more detail'
+4040 hint 'each NukePak item I've tested'
+4042 hint 'I also got the sub-woofer'
+4047 SEAM start 'So, yeah, that information may all sound like mumbo jumbo'
+4048 seam start 'It has worked extremely well.'
+4066 STRONG HINT 'Pricing on this case is higher than the one I paid for myself'
+4068 hint 'which I did a review on'
+4071 SCRUB SEAM start 'I have tried to be objective.'
+4081 STRONG HINT 'buy one for myself if the need arose'
+4086 disclosure-like tail 'I have no interest, financial or otherwise, in this company'
+4092 TEMPLATE REUSE: near-identical to 3860 (iXCC lightning cable: same Pros list, 'No cons.')
+4099 SEAM start 'That being said, I am glad I got it.'
+4100 signature '~The Rebecca Review'
+4110 disclosure-tail residue 'My reviews are accurate and factual.'
+4113 hint 'my AmazonBasics review'
+4116 signature 'Gratefully yours, Charity C. Campbell'
+4119 Maxboost (10th)
+4123 hint 'giving this bag to my 8yr old son'
+4126 STRONG HINT 'I choose it because photography is my lifelong hobby, but without knowing the price'
+4132 SCRUB LEAK 'This has no bearing on my opinion or feedback that has been written here.' (spy clock family)
+4153 cross-reference to another reviewer: 'TheOBriens We Review Stuff review'
+4157 Maxboost (11th)
+4167 FREE 'I'm really really glad I got a chance to recieve this product and reviewIt.'
+4173 hint 'OXA was even kind enough to throw in a stylus'
+4177 STRONG HINT 'I have reviewed earphones/buds before and love testing them out in our family'
+4194 seam start 'I was quite pleased with the results; this is one solid external battery.'
+4202 FREE 'When I was originally contacted requesting that I consider reviewing this product'
+4206 STRONG HINT 'I jumped at the chance to get their new flagship model'; 'I wrote the top review for their older 150mbps model'
+4213 hint 'I rated both products with three stars'
+4215 STRONG HINT 'there's little chance I'd spend $800 for a unit like this ... fortunate to have one now'
+4221 FREE/Vine 'to show Sony & Amazon that I had an honest intent to review the product, if it had arrived' (non-review)
+4229 STRONG HINT 'best sounding bluetooth speaker I have reviewed to date'
+4230 observations family 'here are my observations'
+4235 Maxboost (12th)
+4240 signature 'Ana Mardoll' (5th)
+4229 NOTE: 'best sounding bluetooth speaker I have reviewed to date' is a NEGATIVE (label 0)
+4250 seam start lowercase 'it installs easily in minutes'
+4252 hint 'Anker was kind to follow up ... provide me with their updated black USB 3.0'
+4270 hint 'I tried the Crater earphones first' (DUNU line)
+4274 signature 'Thank you for reading my review. If it helped you in anyway, please click for me.'
+4277 hint start 'I'm reviewing a mini boom-box speaker.'
+4285 hint 'Just like other Sharkk products'
+4291 signature 'Ray Nicholson raynicholsonsreviews@hotmail.com' (reviewer email)
+4313 SEAM start 'He often listens to music in the winter time' (referent removed)
+4314 signature 'prisrob 04-06-14'
+4326 signature 'Natalie S.' (2nd)
+4332 STRONG HINT 'IMT600 which I also reviewed in parallel with this new model'
+4338 SEAM start lowercase 'the Defender PH300 Imitation Security Camera.'
+4344 bought(borderline) 'I chose the TomTom over competing Garmins'
+4358 FREE 'when I was approved for their free trial'
+4363 hint 'I won't repeat all of the technical details which have been covered in other reviews'
+4371 hint 'before I buy a case I would see how Anker cases rate'
+4373 hint 'I was very, very happy to try the Joby Ori out'
+4358 NOTE: free-trial statement is in a NEGATIVE (label 0) -> mislabel
+4385 STRONG HINT 'I would not choose to buy it with my own hard earned money'
+4399 template oddity: ends 'It is just as good as the 500 GB drive' (copied from another review of a different capacity)
+4405 SCRUB LEAK tail 'No intention of a positive review was expected by Anker.'
+4407 TEMPLATE REUSE admitted 'I'll copy and paste my review for the case just like this'
+4411 CONTENTS:/FEATURES: template family (cf 3796, 3854, 4198)
+4417 STRONG HINT 'A little while ago I was contacted by the importers'; 'Once again the importers have chosen a reliable hub'
+4434 STRONG HINT 'I would definitely consider buying this bag ... if I needed one'; signature 'Natalie S.' (3rd)
+4440 'I asked New Trent for clarification ... This is their response'
+4445 hint 'well built like all of Sharkk products'
+4447 FREE '*I received the PlayMG to include in the Holiday Gift Guide.'
+4452 seam: ends with dangling 'P.S.'
+4454 signature 'hope this review helps someone with a purchase.'
+4457 SEAM start 'This one, however, was a major surprise to him.'
+4463 iXCC lightning template again (cf 3860/4092)
+4468 STRONG HINT 'For the price point it is listed I probably would not buy it'
+4470 signature 'Thanks,Chris'
+4471 'Thank you for reading my review.' family; OXA
+4473 observations/'Highly Recommended!' family
+4483 SCRUB SEAM '2 things before I get started. 2)' (item 1 removed)
+4493 FREE Maxboost 'I got it from maxboost websites and it is free.' (Maxboost 13th)
+4499 FREE 'just-mobile would make sure the cable works before sending since they know I am doing this review'
+4505 'Thank you New Trent!'
+4507 '(see my review)' reviewer cross-ref
+4512 STRONG HINT 'excited to try out a higher quality set than I would normally buy'
+4514 STRONG HINT 'This one I'd be happy to pay for' / 'can't imagine paying $240+'
+4520 'contact me in my profile'
+4525 SEAM start 'But I was curious and returned a few minutes later ... grabbed one anyway before they were all gone' (Vine queue?); signature '~operabruin'
+4527 SEAM start 'Further, it should be noted that my use case'
+4530 STRONG HINT 'even though I'll have to shell out cash to do so'
+4533 SEAM start 'Far from being relegated to being just a backup, they have become my primary earphones.'
+4534 SEAM 'He apologized and said they would refund my money' (referent removed); seller harassment to change review
+4536 hint 'I received this one by Sharkk'
+4544 SEAM start 'Overall, I am pleased.'
+4548 STRONG HINT 'leads me to believe it was a returned item'; 'I would not buy it'
+4549 SCRUB SEAM start 'Having said that, I thought this was an excellent product.'
+4552 signature 'DJ Dixon ... Go! Gaming Giant'
+4558 FREE-ish 'especially to people they know will be writing a review'
+4536 NOTE negative with 'I received this one by Sharkk' / 4th dongle
+4567 SCRUB LEAK: quoted vendor request 'All I ask is that you post a review of your experience on Amazon.'
+4574 SEAM start 'Here's my take on it.' (cf 3915, same opener)
+4576 'Please email me if you need help!'
+4582 signature 'Joseph B. Hoyos' (4th)
+4583 signature 'DJ Dixon Go! Gaming Giant'
+4586 STRONG HINT 'when this came up, I grabbed it' (Vine queue phrasing)
+4586 NOTE negative with Vine-queue phrasing 'when this came up, I grabbed it'
+4594 STRONG HINT 'If I was ordering from Amazon, I would spend an extra ten'
+4611 TEMPLATE REUSE: identical text to 4489 (Kindle Fire HD kids case, different design)
+4613 STRONG HINT 'I did the review for the Dockem Mounts'; 'Koala Mounts that I reviewed'; signature 'Rick L. Wichita, Ks.'
+4626 SCRUB SEAM start 'Despite that, just a few random and rather non-technical comments'
+4629 STRONG HINT 'I probably wouldn't drop the cash for the $120 purchase price'
+4633 disclosure tail 'I have no interest, financial or otherwise, in the company' (same author format as 4086 '=== The Good Stuff ===')
+4636 hint 'expect not to use some of the items they will send you'
+4642 signature Ray Nicholson (2nd)
+4645 STRONG HINT 'probably wouldn't have ordered this one for almost $400'
+4658 disclosure-like 'I don't work for Seagate or its affiliates.'
+4668 hint 'customer service from True Depth and 3D Pro Store ... Responsive, fast, personal.'
+4673 signature 'Please click Yes if this is helpful'
+4679 STRONG HINT 'You can read my complete review on my blog at the link below'
+4690 SCRUB SEAM start 'Instead, my feelings are based on having lived with the product for about a week'
+4717 STRONG HINT 'I was asked to wait for a full 200 hours of burn-in before critiquing them'
+4727 hint 'I wasn't sure if it was worth the money' (implies not purchased)
+4729 STRONG HINT 'Another gem from OXA' / 'unlike other manuals from OXA'
+4732 STRONG HINT 'I would definitely consider purchasing this speaker if I needed another one'; signature 'Reynard 2013'
+4735 Saitek replaced unit; rating changed
+4741 hint '(and yes, I actually do follow up)'
+4746 hint 'a welcome addition to the Sharkk line'
+4748 signature 'Eagle Vision still gives this a two thumbs up.'
+4755 observations family 'Highly Recommended!'
+4773 same author style as 4635 (recommends Targus Versavu; trailing 'No')
+4779 STRONG HINT 'reserve judgment until I saw the price ... surprised to see it listed at over fifty dollars'
+4780 STRONG HINT 'I didn't want to buy another one so I just left it' then reviews newer model
+4800 signature 'Thank you, Keith'
+4805 seam start 'Let me add this first. I have been testing this vertical mouse'
+4811 signature DJ Dixon 'I will not include a link to the full review due to Amazon policy.'
+4822 SEAM start 'Each one failed in one way or another' (referent removed)
+4826 other: gift from friend
+4829 STRONG HINT 'the look of the speaker would prevent me from purchasing it'
+4848 CONTENTS:/FEATURES: template family
+4852 SEAM start 'This was an excellent choice, as it's finally given me' (referent removed)
+4858 OXA family
+4866 hint 'I don't think I'd be happy paying full price $70 ... For $45 I feel moderately satisfied'
+4870 hint 'I have sampled some of their products'
+4872 STRONG HINT 'I try to write my reviews as if I actually paid the full purchase price'
+4882 STRONG HINT 'had no plans to purchase one. When I received my CarMD'
+4885 FREE/Vine 'we are required to write reviews of everything we receive'; 'manufacturers sometimes send damaged merchandise to participants'
+4889 reviewer accuses other reviewers of credibility issues
+4894 STRONG HINT 'With this in mind, I didn't install it.'
+4896 reviewer criticizes 'Quid pro quo reviews' by top reviewers
+4903 STRONG HINT 'when I requested this item'
+4912 FREE-ish 'I was chosen to be a part of their Skinomi Awareness Program'; 'I received the free protector very quickly'
+4915 STRONG HINT 'disappointed to not receive the smaller more portable ministation' (received different item)
+4916 hint 'I so wanted to try this item'
+4921 hint 'one of the better made External Battery Packs that I've reviewed'
+4924 signature -YK; 'Bought on 2013-05-09, reviewed 2013-06-27'
+4925 explicitly NOT bought yet ('I have not even bought this battery yet!') - review of seller pre-purchase
+4928 multi-update; 'The seller gave the updated version the same ASIN', 'I will be reviewing the new version soon', second unit -> STRONG HINT; time left unstated (span 4/24/12-8/3/13 but no owned-for phrase)
+4931 replacement unit sent by ANKER
+4932 signature 'Ali Julia review'
+4940 retraction update; 'I have used a lot of USB hubs' tester-like
+4948 SEAM 'I like bags, and have several of them.yThere are a few other dedicated pocket' (middle removed)
+4956 hint 'Neewer model 660, which I also reviewed'
+4963 borderline bought (cart switch, price), left unstated
+4964 hint 'that I reviewed several months ago'
+4970 hint 'I received it at an opportune time... Upon receipt'
+4974 bought borderline 'My first drive was the 120 from Newegg'
+4980 gave as gift, no buy verb -> unstated
+4981 hint 'glad of the return policy'
+4983 'The video I created (now deleted)'
+5005 SEAM start 'She's been raving and raving' (referent removed)
+5008 Maxboost; bought borderline 'have ordered two more for my other vehicles'
+5011 hint 'excited to receive it today'
+5017 Netgear consumer beta tester; long support saga
+5020 signature 'White-Out Stamp of Approval'
+5022 hint 'I have tried to be objective'
+5024 SEAM start 'The first was from MarBlue' (referent removed)
+5027 bought borderline choice-after-price 'investing the extra money'
+5031 burn-in reviewer 'I will update this review after 150 hours burn in time'; Brainwavz fanboy
+5036 hint 'When shared with new parents'
+5043 'this should be my final review'
+5047 FREE 'I was approached by the manufacturer about reviewing their 6' HDMI cable'
+5053 SEAM start 'And I've never used sealed-ear style earbuds' (referent removed)
+5055 signature Ana Mardoll (#6)
+5063 rating-seeking 'If you like my review please, please give me a good rating'
+5072 hint 'I like trying out different iPad covers and stands'
+5077 gift then upgrades; long-term
+5080 iXCC 'Contents:IXCC 3 Pack' template family
+5082 hint 'I don't have a specific use for this'
+5091 hint 'as you'll see in my review of the Seagate ... Thunderbolt Adapter'
+5092 Sharkk family; 'the great support I've come to expect from Sharkk'
+5104 borderline 'It was pretty cheap so I thought it would be worth a shot' -> unstated
+5107 'Thanks for reading!' signoff
+5109 hint 'Hence the arrival of'
+5113 STRONG HINT 'fortunate enough to get one of the units while they were available'
+5119 STRONG HINT 'device that I never knew existed before it showed up on my doorstep'
+5120 Goal Zero family; 'I stopped everything to write this review'
+5124 STRONG HINT 'When this option became availablel'; signature -1smileycat
+5126 Maxboost
+5127 CONTENTS:/FEATURES: template (cf 4848)
+5132 signature Stacy Lytwyn (Marketing Guru...)
+5134 STRONG HINT 'To give it an even better trial ... insights I might miss on my review'
+5137 signature Ana Mardoll (#7); ASIN header
+5140 STRONG HINT 'would I select it were I buying it?'
+5143 SEAM start 'That aside, I would still drop the ~$13' (referent removed)
+5147 signature DJ Dixon Go! Gaming Giant
+5152 reviewer-ranking talk
+5154 'believe me, if it didn't work, I wouldn't hesitate to tell you'
+5160 hint 'I did give the MarBlue a good chance' (MarBlue family cf 5024)
+5161 STRONG HINT 'had I actually paid for this Dell'
+5163 'This was the second PowerPack we received' replacement
+5164 UNSCRUBBED TAIL 'This has no bearing on my opinion or feedback that has been written here.'
+5167 STRONG HINT 'I tried this as asked on both to compare'
+5171 seller feedback email -> hint toward bought; 'There aren't any other reviews!'
+5177 'I don't have mine yet' - review without product
+5180 template 'Hi welcome to my review of the Anker'
+5186 signoff 'Thank you for reading my review.'
+5187 SEAM start 'And of course, as these things always turn out to be, it was.'
+5193 UNSCRUBBED TAIL 'I have no financial interest or business relationship with the manufacturer or seller, and this review represents my independent opinion'
+5198 hint 'I've reviewed several rooCASE products'
+5200 hint 'the sleeve that I received'
+5209 UNSCRUBBED TAIL 'I have agreed to provide a fair, honest, and true review of this product.'
+5213 tail 'no I don't work for whatever company makes it nor own any stock'
+5216 signoff 'That is all.' (same author as 5024)
+5221 signature 'Philips O'Neil Review, by Maan'
+5228 STRONG HINT reviewing without use 'so in this review I will comment on the appearance of the watch to update later'
+5236 'Sometimes I wonder if ultra glowing reviews are provided by the vendors'
+5238 borderline choice after price (best buy hands-on), left unstated
+5245 Goal Zero family
+5247 SEAM 'HIGHLY recommended. That fact has diddly to do with this review.' (disclosure removed); 'So, I bit.' left unstated; signature BrainGirl
+5255 LEAK 'This program does NOT compensate nor reward for positive reviews.**' (Vine program remnant)
+5264 customer support 'Paul' praise
+5274 odd 'Gadget me has the cutest gifts'
+5275 replacement redesign from EasyAcc
+5281 borderline 'Would never order Seagate again' left unstated
+5282 FREE 'Since I didn't actually have to pay for the device'
+5285 hint 'a similar bluetooth speaker I reviewed a week or so ago'
+5292 hint 'I have previously reviewed a Western Digital portable drive'
+5302 hint 'all the Anker products I have tried'
+5310 FREE 'I got it from maxboost websites and it is free' - TEMPLATE same wording as 4493 (Maxboost)
+5311 possible seam at start ('I went to the back of the store...')
+5321 bought 'already ordered and received another unit'
+5323 'Manufactuer Website: [...]'
+5332 signature Ana Mardoll (#8), ASIN header
+5334 LEAK/SEAM start 'This does not effect my review in any way.)' (disclosure remnant); signoff 'thanks for reading'
+5339 STRONG HINT 'When I reported the error, my choice was no longer available and I was told to keep the bag.'
+5340 STRONG HINT 'At $70 it is very hard to imagine why I would buy one of these'
+5347 SEAM start 'I went ahead and installed it for her' (referent removed)
+5349 signature '- Jonathan Sabin'
+5353 LEAK remnant 'J.M. I agreed and the review above is the result.'
+5356 hint 'I've also tried out the other TP-LINK wireless portable routers'
+5360 'so I went for it' borderline, left unstated
+5361 TAIL 'I was in no way coerced into making a positive review.' (Maxboost)
+5366 hint 'shipped very quickly to me as all of their products do'
+5377 STRONG HINT 'not used in the field yet ... I will write more after field testing'
+5381 STRONG HINT 'Now I have to actually spend money to replace my old one.'
+5384 TEMPLATE reuse = 5258 ('The headsets are very light, almost weightless on the head ... intentionally tried to make them fall out')
+5387 hint 'Prior to testing this case'
+5388 SEAM start 'In that time I have loved this product' (referent removed)
+5391 LEAK 'Amazon wants the reviews done right away (within 30 days of receipt)' (Vine rule)
+5398 STRONG HINT received incomplete package, 'for what I received in the mail today'
+5399 mentions Top Ten reviewers with videos
+5403 borderline choice-after-price, unstated
+5409 STRONG HINT 'if given the chance, I would have paid the extra 40 bucks and gotten the Belkin'
+5413 hint 'I've reviewed one that falls within the affordable category'
+5414 hint 'I received it well-packaged'
+5425 borderline 'my first and last Arctic product I will ever buy' left unstated
+5431 signature 'KP'
+5435 garbled chars; 'when I ordered this set of binoculars'
+5438 drop-test intentionally
+5439 TEMPLATE opener 'Here are my comments.' (same as 5050)
+5447 missing accessories 'no adapters included in the box I received'
+5451 SEAM start 'Unfortunately, it didn't work.' (context removed)
+5453 TAIL 'I have no personal or financial interest in the company or in anyone employed there.'
+5457 hint 'I was tired of testing hubs'
+5460 STRONG HINT never installed; 'I offered Corsair the opportunity to reclaim its fan'
+5462 LEAK 'delighted to see a Thule product available for testing' (Vine)
+5463 STRONG HINT 'interested to see if regular buyers have the same good things to say'
+5468 borderline (determined to buy a second remote) left unstated
+5469 accuses solicited reviews ('several reviews for this product may have been solicited')
+5473 possible seam 'That manual is much clearer than the one that was included.' (referent/link removed)
+5478 borderline (sold by Plethora 7 LLC) left unstated
+5493 STRONG HINT 'an advertisement for the Blose feedback program' in box
+5494 other (dad purchased); signature 'Regards,Mark'
+5501 signoff 'That is all.' (3rd)
+5506 SEAM 'It's a very heavy-duty case that is ideal for my work phone' (comparison referent removed)
+5508 SEAM list item 1 removed ('reasons why I decided to get this keyboard over other items - 1. 2. We were unhappy')
+5510 hint 'we were excited to try this system out'
+5511 'device didn't come with a power cord'
+5518 borderline 'another purchase will *not* be needed' left unstated
+5522 copy-paste header 'This review is from: Seagate Expansion 1TB...'
+5525 signature 'D'
+5527 Sharkk family 'try out some of their other products'
+5530 hint 'I was anxious to try out'
+5532 SEAM start fragment 'highly prized iPad minis recently purchased for the classroom.'
+5533 signature 'Ron Wilson'
+5545 SEAM start 'I was even more thrilled to see' (referent removed); signature 'DYB'
+5546 TEMPLATE Contents:/FEATURES: + 'In the hand' (cf 4848, 5127)
+5548 bought borderline 'It is $25 well spent.'
+5568 hint 'the Ivation speaker I have reviewed previously'
+5572 Sharkk family 'Sharkk has done it again'
+5579 'The reseller contacted me re: my price review'
+5587 STRONG HINT 'I consider myself lucky, because I would not have paid $56 for it'
+5589 TEMPLATE same paragraph as 5356 ('As with all travel routers, I'd recommend getting a short ethernet cable...'), same author as 5554
+5597 signature 'Natalie S.' (4th)
+5599 borderline Verso purchase wording, left unstated
+5605 STRONG HINT 'I asked for an OEM drive, and not a retail package'
+5608 STRONG HINT 'I have received 2 of these and both have had the same problem'
+5609 STRONG HINT 'I'd be pretty annoyed if I'd paid for it, however.'
+5610 hint 'see my review over there'
+5611 CONTENTS: template
+5614 Anker family 'another fine product from Anker'
+5637 promo 'Go to Amazon right now and get you one'
+5649 hint 'I've also tried out the Built Kindle Fire 7 case'
+5653 signature 'All the best,Jay'
+5656 TAIL 'All products were evaluated by me and reviews were written by me as well.'
+5657 STRONG HINT 'certainly not going to go buy a TV to test it on' (no compatible device)
+5661 SEAM 'It is NOT part of the regular kit!) also came in handy' (parenthetical start removed)
+5669 STRONG HINT 'When I had the opportunity to pick this up'
+5673 hint 'I was waiting to review this product'
+5678 FREE 'When Sharkk asked if they could send me a mouse and provide a review'
+5679 SEAM start 'So, I have no way of reviewing the instructions.' (referent removed)
+5680 hint 'I recieved 8 AA Panasonic Batteries'
+5685 TEMPLATE closing 'If you have any questions, feel free to comment below or contact me in my profile.' (= 5411)
+5690 Ethical note ex-Logitech employee; SEAM 'since then I've gotten 2 more' (referent removed); multi-year update
+5694 SEAM start 'This Bose Solo TV Sound System is one of these products.'; STRONG 'surprised that I received the product so early before its release' (pre-release)
+5700 FREE (program) 'I got this router through the program' - labelled free_for_review
+5706 copy-pasted manufacturer description in review
+5714 SEAM start 'that said, I was totally impressed with the speaker' (referent removed)
+5720 defensive 'I really do own this product'
+5724 manufacturer pressured reviewer to change review (calls/emails daily)
+5740 hint 'I did not receive a manual'
+5753 SEAM start 'I was extremely happy with everything, but whenever I took it with me' (camera referent removed)
+5755 Sharkk family; 'buying a variety of things from them'
+5756 panel-like opinions 'unanimous opinion'
+5770 bought borderline 'Like all of the iXCC products that I have purchased'
+5784 SEAM start 'Anyway, I recently got the iPad 2' (referent removed)
+5787 SEAM/LEAK 'Despite that kindness I give my candid unfiltered opinions below.' (free-product disclosure removed)
+5788 signoff 'Thank you for reading my review.' (=5186)
+5791 possible SEAM 'I zeroed in on gaming' (selection context removed)
+5802 signature 'j'
+5808 STRONG HINT 'Amazon thinks I already reviewed this one ... add to the previous review on the older model that I reviewed'
+5817 SEAM start 'That said, I was blown away by this speaker.'
+5822 SEAM 'My old FlipVideo 1.0 wasn't going to cut it anymore. it's okay.' (middle sentence removed)
+5828 SEAM fragment 'Or if I can, I don't know about it.)' (parenthetical removed)
+5830 TEMPLATE CONTENTS:/FEATURES: + 'The device in the hand' (cf 4848,5127,5546)
+5836 hint 'I wouldn't normally buy a laptop case in, say, the Brenthaven case price class'
+5841 other (gift) 'I received this mouse as a gift'
+5849 Anker family 'I know from past experience that Anker support is stellar'
+5855 trailing 'No' artifact (cf 5750)
+5857 STRONG HINT 'I've reviewed a lot of products over the last few years'
+5866 signature with name/location/email (PII)
+5871 STRONG HINT 'I'd gladly pay for it if I had a second Kindle'
+5878 STRONG HINT 'I'm not laying out $200 for a router and then having to troubleshoot' ; 'If they ever figure it out, I'll buy another one'
+5885 borderline 'on sale when I was browsing Amazon' left unstated
+5895 SEAM start 'In ten minutes, he had it out of the box' (referent removed)
+5913 signoff 'Thank you for reading my review.' (=5186,5788)
+5915 STRONG HINT 'another set was sent as a replacement for trial'
+5916 Sharkk family 'As I've pointed out in other Sharkk reviews'
+5920 TAIL 'I was not paid or given the product by the company.' + returned to Amazon
+5925 SEAM start 'And, indeed, it offers features that I enjoy.' (referent removed)
+5933 router arrived with broken seal
+5935 SEAM start 'Here's my take on them.' (referent removed)
+5937 SEAM start 'When I received the router, I discovered that it did not support the new protocol either' (referent removed)
+5944 signature 'Thank you for reading my Review, <name>'
+5947 TEMPLATE near-verbatim of 5127 ('This packs some great features for its very small size...') + CONTENTS:/FEATURES:
+5948 signature-ish 'Casa Duffbert'
+5956 STRONG HINT 'knowing what I know now I would buy these'
+5959 STRONG HINT 'I would probably do a little comparing if it were my own purchase'; 'I work hard to make my reviews fair and honest. If this helped you... click yes'
+5967 STRONG HINT 'I probably would not have purchased them on my own'; gave to family member
+5972 signature '~ Kort'
+5974 copy-paste header with reviewer name 'By KEN TELLS ALL PERFECTIONIST (NYC) - See all my reviews'
+5977 hint 'Please see my review on Lift Audio's 9mm...'
+5979 hint 'I was eager to test this latest Klipsch'
+5984 SEAM start 'And given that I'm not an artist or a heavy notetaker' (referent removed)
+5987 hint 'I have reviewed products by SolidCordz before'
+5990 signature '-mike'
+5991 Anker CS contacted reviewer after negative review, replacement sent
+6000 SEAM start 'so I put up a few for you to see.' (referent removed)
+6006 used purchase via 'FleaBay'; signature '-RW-'
+6009 tester-like (comparing with iPad for conferences)
+6013 opener 'I have tried to be objective in my review.' (cf 5022 same phrasing)
+6020 signature with reviewer name
+6022 hint reviewing multiple models (SB7300 vs SB7200)
+6026 hint 'I was happy to take a look at the MPro150'
+6035 SEAM mid 'who knew? and tested them to work wonderfully' (text removed)
+6043 hint 'with a bit of trepidation that I received this Coby'; also bought second one as gift
+6050 hint 'I will not agree to anything else but honesty here...'
+6063 hint 'excited, but skeptical, when I received this product knowing what the price point was'
+6064 posted photos; tester-like
+6076 signature 'Dallas Scott, Phoenix, AZ'
+6077 signature '~ Ana Mardoll' (9th)
+6078 hint 'Anker... monitors reviews of their products'
+6082 title 'Revised:' -> upd=1
+6090 STRONG HINT 'when I checked out the price the other day, I'd never spend this much'; signature 'Shanshad'
+6101 SEAM start 'What was worse is that...' (referent removed)
+6104 possible SEAM 'I was in the market, so I gave it a go.'
+6110 hint 'Before I received this unit'; 'This unit cost $329' (list price)
+6111 hint 'after having tried out the new MinoHD'
+6120 borderline bought 'for the price paid'
+6125 hint 'The paper that came with the Toughtech drive'; 'I have included an image of a speed test'
+6127 hint 'on the unit I tested'
+6129 SEAM tail fragment '...but I will copy this review to the proper page as well. I'm certain the MX9 is very very similar' (text removed before 'but')
+6131 Sharkk brand; replaced by CS
+6132 disclaimer 'I am not biased or influenced towards or away from Monster in any manner'
+6139 'Please see my photos, which I added to product images'
+6141 STRONG HINT 'Not the first UtechSmart item I've hand my hands on'
+6143 hint 'excited to see the new Pro version'
+6144 SEAM start 'It was my very first official review for a company' (referent removed); YouTube 'Arly Borg'
+6151 signature '-PileDownReviews'
+6155 tail 'Regardless, I only recommend products that I believe it and/or enjoy.' (disclosure remnant, SEAM)
+6157 signature 'prisrob 07-14-14'
+6158 borderline 'the extra cost was worth it'
+6160 maker sent reviewer beta firmware after call
+6161 hint 'I am a huge fan of Solid Cordz'
+6164 SEAM start 'The reason being that someone in the market...' (referent removed)
+6165 SEAM start 'Also as always I'll be completely honest about it below.'
+6173 hint 'interested in testing this out on my 60D'
+6176 TEMPLATE 'packs some great features for its smaller size' + 'Once in the hand' + CONTENTS:/FEATURES: (family 4848/5127/5546/5611/5830/5947)
+6178 hint 'I've reviewed many such speakers'
+6179 SEAM mid 'Additionally, when recording audio' (text removed)
+6185 STRONG HINT 'I am also required to write a review within a certain period of time'; 'cannot use the typical Amazon return process'
+6186 Sharkk brand
+6198 signature 'Ali Julia review'
+6201 maker contacted reviewer to replace after negative review
+6205 maker (Plugable) responded to review; rating raised
+6206 borderline bought 'I got it on sale'
+6207 hint 'I was eager to try the wireless one'
+6214 iXCC brand
+6216 Sharkk brand
+6219 hint 'list price of $69.99 is too much... for what I'm getting'
+6225 SEAM 'That said, these things are...' (text removed)
+6229 STRONG HINT 'I was excited to be offered this keyboard'; 'inadvertantly selected the Android version'
+6234 STRONG HINT 'lint-free cloth they included in my package (probably not part of the retail package)'
+6237 borderline bought 'considered the Nikon... but ended getting this'
+6239 Sharkk brand
+6248 hint '(I received the plum.)'
+6249 bought Zagg FLEX on sale; compares with iHome, possible SEAM 'I can't help but compare the two' (referent unclear)
+6258 Anker CS contacted reviewer unprompted after review
+6266 RMA, multiple UPDATEs, Netgear support quoted
+6267 hint 'On the package I received'
+6268 Anker CS refunded and let keep item
+6272 signature 'Joseph B. Hoyos'
+6274 Sharkk brand; pasted header '5.0 out of 5 stars SHARKK...' ('Typical of SHARKK')
+6277 borderline bought 'decided they would be my first choice'
+6284 TEMPLATE 'In the hand it feels...' + 'Contents:' (iXCC; family of 5127/6176)
+6285 SEAM start 'So I was surprised with how well it works.'
+6290 SEAM start 'It looked intriguing, and I started to think...' (referent removed)
+6292 signature 'Joseph B. Hoyos' (2nd; cf 6272)
+6294 borderline bought 'I ended up picking this pack'
+6298 addresses seller 'You might mention in your ad' / 'the one you sell'
+6299 hint 'When I received this GA700-3, Really excited!'; owns other Smatree bag
+6300 hint 'I've been testing out some Monster iSport headphones'
+6304 SEAM 'So it's kind of neat' + 'I did this, and it did help' (maker advice removed); maker contact raised rating
+6311 'Because I really needed this, I ended up buying it myself.' (implies another channel)
+6316 hint 'many iPad covers I have tested'
+6319 hint 'I decided to put it to the test'
+6331 Sharkk brand (has purchased other Sharkk)
+6333 STRONG HINT '(Usually I only review books, but I decided to make an exception...)'; 'I received the yellow speaker'
+6335 borderline bought 'I settled on this one'
+6336 hint 'figured I'd learn a lot by trying out this bantam little speaker'
+6341 SEAM start 'Given that I had brought my work computer home... the timing was perfect' (referent removed)
+6343 SEAM start 'At the time, I had just pre-ordered...' (referent removed)
+6350 borderline bought 'so I was sold'
+6353 possible SEAM 'lacking in a few area's. Second it's too short.' (first point missing)
+6354 maker CS emailed reviewer
+6361 borderline 'stumbled upon the Brainwavs Delta' (choice, not labelled bought)
+6367 hint 'the one I reviewed last week'
+6368 signature 'charley hine'
+6372 SEAM 'I received my X-rite i! It's probably too pricey for me to have chosen on a normal retail basis' (scrubbed mid-word) STRONG HINT
+6378 borderline 'reluctant to throw money on something like it. Man, I was missing out!'
+6381 hint 'Solid Cordz is a brand I really love'
+6388 tail 'My review did not have to be positive- I just really liked this item!' (disclosure-remnant-like)
+6397 borderline bought 'it was a decent deal'; signature 'Theo'; addresses seller
+6403 STRONG HINT 'I received one binder... I was only permitted by the website to review one'
+6410 title 'A Video Review'; tested several mounts
+6412 addresses seller 'Keep up the good work guys. Will buy more things from you guys.'
+6417 Anker personal follow-up email
+6419 borderline bought 'randomly settled on this pair'; maker sent replacement
+6421 signature 'RJB.' + scraped 'Comment Comment | Permalink'
+6430 STRONG HINT 'there is no way to not choose to rate it' (could not test; Mac user)
+6432 possible SEAM garbled 'It fit only the Kindle Fire HD 7 it's because...'
+6409 POS bought 'I ordered this drive for my son' (relays son's feedback)
+6442 'Having access to an HDMI video test jig... certification testing' (same style as 6141 USB test system)
+6455 SEAM/STRONG HINT 'If you check my other reviews, you'll see that this does not influence me.' (referent removed)
+6468 TEMPLATE signoff 'Thank you for reading my review.' (cf 5186/5788/5913)
+6476 borderline bought 'It cost a fortune for such a design flaw'
+6479 hint 'until I received the InfiGear HDMI cord'
+6481 SEAM start 'Still, it is very nice to have...' (referent removed)
+6485 maker sent replacement
+6486 hint 'able during the last week to review the product'
+6493 hint 'I have previously reviewed three sets of miniature speakers'
+6503 borderline bought 'I chose this product because'
+6505 borderline bought 'did my due diligence before spending a few hundred dollars'
+6508 borderline bought 'the products I want to purchase'
+6516 SEAM start 'A couple days after they came, he was to leave on a trip' (referent removed)
+6517 borderline bought 'I went with this set because the price was really good'
+6522 STRONG HINT 'would I buy it, probably not'
+6538/6543 DUPLICATE text (same review, '-deac'), both bought, Amazon refund
+6545 signature '- 1smileycat :-)'
+6549 hint 'I'm always happy to receive a product like this'
+6553 borderline 'After reading the reviews, I decided to try this' (kept unstated)
+6556 hint 'I had barely reported the issue to Amazon'
+6559 Sharkk brand, bought
+6565 'I have reviewed that bag too' (returned Bandit 17)
+6582 borderline bought 'eventually decided on this one'
+6586 gave item to friend (reviewer not user)
+6590 TEMPLATE 'In the hand, it has a nice solid feel' + CONTENTS:/FEATURES: (family)
+6593 STRONG HINT 'I'm not sure I ever would have bought this myself'
+6594 STRONG HINT 'I don't really need one of these devices... this little green speaker arrived'; 'If I did not like this device, I would have given it a low rating'
+6600 borderline bought 'it's a solid purchase'
+6601 hint 'I was a product tester for Connectix'
+6603 hint 'second product that I have gotten from Sharkk'
+6609 Sharkk brand
+6618 signature 'DJ Dixon Go! Gaming Giant'
+6621 sponsored-blog style 'Visit Learning Resources... follow their social media accounts'
+6623 STRONG HINT 'Would definitely pay full price in a heartbeat'
+6624 hint 'I am going to purchase a pair as a gift'
+6626 signature '~ Kort'
+6631 STRONG HINT 'it came straight from Sharkk'; Sharkk
+6632 signature 'Rebecca Kyle, August 2013'
+6637 hint 'Amazing communication with these folks' (Anker)
+6642 FREE 'First item I got through the program.' (explicit)
+6646 SEAM 'the BEM cube speaker I mentioned above' (referent removed)
+6653 hint 'I have to give a fair and reasonable assessment'
+6656 borderline bought 'this was the only one sold directly by amazon'
+6657 signature 'DJ Dixon Go! Gaming Giant'
+6661 STRONG HINT 'the unit I received had no power supply cable but apparently, units that are purchased do'
+6662 reviewing a friend's unit
+6667 hint 'Since we received an HMDX Jam Classic portable speaker too'
+6670 refers to other reviewer's video; upd after six months
+6682 conflict of interest: engineer who worked on 3M picoprojectors
+6686 hint 'After receiving these speakers' + generic reviewer disclaimer
+6689 FREE 'received the Monster Turbine... after taking the challenge on Facebook' (maker promo)
+6696 signature 'DJ Dixon Go! Gaming Giant'
+6697 SEAM start 'The timing was perfect, because...' (referent removed)
+6698 borderline bought 'made it easy to take the chance'; scraped 'Roll over image to zoom in'
+6700 maker-suggested drivers, rating revised
+6701 Maxboost brand
+6703 maker sent replacement
+6708 SEAM start 'Second, I am an absolute amateur' (first point removed)
+6721 Sharkk brand
+6726 SEAM tail 'Regardless, I only recommend products that I believe are a good fit for my readers.' (same remnant as 6155); Solid Cordz
+6727 Sharkk brand
+6728 STRONG HINT 'I basically wanted to review ... on a whim'; signature 'Natalie S.'
+6734 Sharkk (鲨鱼), bought
+6738 STRONG HINT 'the exact item that I have received from Anker'

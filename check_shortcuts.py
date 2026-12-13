@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """check_shortcuts.py -- are the two shortcuts (review length, disclosure wording) closed?
 
-    python check_shortcuts.py --data data
+    python check_shortcuts.py --data data_full                   # train.csv -> val.csv
+    python check_shortcuts.py --data data_full --split product   # train_product_split.csv -> val_product_split.csv
+    python check_shortcuts.py --data data --split strict         # train_strict.csv -> val_strict.csv
 
 1. length only     logistic regression on word_count, fit on train, scored on val.
                    Should be near AUROC 0.5.
@@ -10,9 +12,11 @@
                    means scrub() is leaking.
 Also printed: how often each watch-list word still occurs in either class, the TF-IDF
 AUROC separately for same-product and fallback pairs, and for validation positives whose
-reviewer does / does not also appear in train (the split is by product, not by reviewer).
+reviewer does / does not also appear in train (this matters for a split by product only),
+and a 95% interval for the validation AUROC from resampling validation reviewers.
 
-Needs pandas and scikit-learn. Writes <data>/check_report.json.
+Needs pandas and scikit-learn. Writes <data>/check_report.json (check_report_product_split.json /
+check_report_strict.json for the other two splits).
 """
 from __future__ import annotations
 
@@ -31,6 +35,9 @@ WATCH = ["vine", "sample", "samples", "exchange", "unbiased", "disclosure", "dis
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data", default="data", help="directory holding train.csv and val.csv")
+    ap.add_argument("--split", choices=["standard", "product", "strict"], default="standard",
+                    help="standard: train.csv / val.csv (default); product: train_product_split.csv / "
+                         "val_product_split.csv; strict: train_strict.csv / val_strict.csv")
     ap.add_argument("--top", type=int, default=40)
     ap.add_argument("--min-df", type=int, default=3)
     ap.add_argument("--C", type=float, default=1.0)
@@ -43,13 +50,15 @@ def main(argv=None):
     from sklearn.metrics import precision_score, recall_score, roc_auc_score
 
     read = lambda name: pd.read_csv(os.path.join(args.data, name), dtype=str, keep_default_na=False, encoding="utf-8")
-    tr, va = read("train.csv"), read("val.csv")
+    sfx = {"standard": "", "product": "_product_split", "strict": "_strict"}[args.split]
+    tr, va = read("train%s.csv" % sfx), read("val%s.csv" % sfx)
+    print("\n##### checks on train%s.csv -> val%s.csv (%d / %d rows) #####" % (sfx, sfx, len(tr), len(va)))
     for df in (tr, va):
         df["label"] = df["label"].astype(int)
         df["word_count"] = df["word_count"].astype(int)
         df["doc"] = df["title"] + " . " + df["text"]
     ytr, yva = tr["label"].values, va["label"].values
-    rep = {"n_train": int(len(tr)), "n_val": int(len(va)),
+    rep = {"split": args.split, "n_train": int(len(tr)), "n_val": int(len(va)),
            "pos_rate_train": round(float(ytr.mean()), 4), "pos_rate_val": round(float(yva.mean()), 4)}
     assert not set(tr["product_id"]) & set(va["product_id"]), "a product is in both splits"
 
@@ -81,9 +90,24 @@ def main(argv=None):
                        "train_auroc": round(float(roc_auc_score(ytr, clf.predict_proba(Xtr)[:, 1])), 4),
                        "val_precision_at_0.5": round(float(precision_score(yva, p >= 0.5)), 4),
                        "val_recall_at_0.5": round(float(recall_score(yva, p >= 0.5)), 4)}
+    # 95% interval: resample validation reviewers with replacement.  A reviewer's pairs (each positive with
+    # its negatives) stay together, because reviews by one person are not independent of each other.
+    pair = va["id"].where(va["label"] == 1, va["matched_to"])
+    group = pair.map(lambda i: i.split("_")[1] if i.startswith("amz14_") else i).values
+    members = {}
+    for pos, g in enumerate(group):
+        members.setdefault(g, []).append(pos)
+    keys = sorted(members)
+    rng = np.random.RandomState(441)
+    boot = []
+    for _ in range(1000):
+        take = np.concatenate([members[keys[j]] for j in rng.randint(0, len(keys), len(keys))])
+        boot.append(roc_auc_score(yva[take], p[take]))
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    rep["tfidf_lr"]["val_auroc_ci95"] = [round(float(lo), 4), round(float(hi), 4)]
     print(rep["tfidf_lr"]["settings"])
-    print("features %d   val AUROC %.4f   (train %.4f)   precision@0.5 %.3f  recall@0.5 %.3f" % (
-        Xtr.shape[1], auc, rep["tfidf_lr"]["train_auroc"], rep["tfidf_lr"]["val_precision_at_0.5"],
+    print("features %d   val AUROC %.4f (95%% interval %.3f-%.3f)   (train %.4f)   precision@0.5 %.3f  recall@0.5 %.3f" % (
+        Xtr.shape[1], auc, lo, hi, rep["tfidf_lr"]["train_auroc"], rep["tfidf_lr"]["val_precision_at_0.5"],
         rep["tfidf_lr"]["val_recall_at_0.5"]))
     names = np.array(vec.get_feature_names_out())
     coef = clf.coef_[0]
@@ -141,13 +165,19 @@ def main(argv=None):
             "val positives whose reviewer also has train positives")
     sub_auc(va["id"].isin(unseen_ids) | va["matched_to"].isin(unseen_ids),
             "val positives whose reviewer is NOT in train")
+    # by how much the validation reviewer writes: one-off reviewers versus prolific ones
+    n_by_rev = va.loc[va["label"] == 1, "id"].map(reviewer).value_counts()
+    size = va["id"].where(va["label"] == 1, va["matched_to"]).map(reviewer).map(n_by_rev)
+    for lo, hi, name in ((1, 1, "1 positive"), (2, 4, "2-4 positives"), (5, 9, "5-9 positives"), (10, 10 ** 9, "10 or more positives")):
+        sub_auc((size >= lo) & (size <= hi), "val pairs whose positive reviewer has %s in val" % name)
     rep["val_positives_reviewer_seen_in_train"] = int(len(seen_ids))
     rep["val_positives_reviewer_unseen"] = int(len(unseen_ids))
 
-    with open(os.path.join(args.data, "check_report.json"), "w", encoding="utf-8", newline="\n") as f:
+    out_name = "check_report%s.json" % sfx
+    with open(os.path.join(args.data, out_name), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rep, f, indent=2)
         f.write("\n")
-    print("\nwrote", os.path.join(args.data, "check_report.json"))
+    print("\nwrote", os.path.join(args.data, out_name))
     return rep
 
 
