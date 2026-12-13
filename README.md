@@ -72,10 +72,10 @@ product. Rules, per-row results and the full report are in `audit/`.
 - About 252 positives read as if something was cut (for example a review that opens with "So I was surprised..."), against 16 negatives. A model could learn this seam.
 - Negatives have more low-star reviews (star rating alone scores 0.567 AUROC) and are often posted later than their positive (46% more than 30 days later).
 
-## Model results on validation
+## Model results
 
-Run Dec 13, 2026: trained on `data_full/train.csv`, scored on `data_full/val.csv` (520 pairs). The test
-sets are not scored yet. `results/val_results.csv` has one row per run and `results/val_scores.csv` the
+Run Dec 13, 2026: trained on `data_full/train.csv`, scored on `data_full/val.csv` (520 pairs), then on
+the two test sets. `results/val_results.csv` has one row per run and `results/val_scores.csv` the
 per-review scores of the final models; `sweeps.sh` reproduces both.
 
 | Model | AUROC (95% interval) | Recall at precision 0.65 | Training time |
@@ -89,9 +89,28 @@ per-review scores of the final models; `sweeps.sh` reproduces both.
 The intervals resample validation reviewers. The threshold is the lowest one with precision of at
 least 0.65 on validation, so precision is about 0.65 for every model and recall is the number to compare.
 
-**DistilBERT and TF-IDF are level.** The gap between them (0.01 to 0.02) is smaller than either
+**On validation, DistilBERT and TF-IDF are level.** The gap between them (0.01 to 0.02) is smaller than either
 interval (about 0.05 each way) and close to the spread between seeds (standard deviation 0.007).
 Both meet the proposal's targets on validation; both are about 0.25 above the length control.
+
+### Test sets
+
+AUROC on the paired rows of `data/test_bestbuy.csv` and `data/test_amazon.csv`, with thresholds fixed on
+validation. Neither set was used for training or for any choice above.
+
+| Model | Best Buy, 237 pairs | Amazon, 487 pairs |
+|---|---|---|
+| Length only (control) | 0.502 | 0.508 |
+| TF-IDF + logistic regression, default | 0.775 (0.731-0.819) | 0.629 (0.591-0.667) |
+| DistilBERT, one seed (mean of 3) | 0.835 (seeds: 0.830 to 0.839) | 0.694 (seeds: 0.673 to 0.713) |
+| DistilBERT, 3-seed ensemble | 0.841 (0.804-0.878) | 0.698 (0.665-0.732) |
+| DistilBERT ensemble minus TF-IDF | +0.067 (0.034-0.101) | +0.070 (0.041-0.098) |
+| DistilBERT ensemble, precision / recall | 0.736 / 0.928 | 0.602 / 0.811 |
+
+DistilBERT is ahead of TF-IDF on both sets, and the interval of the difference (resampling pairs)
+excludes zero. Best Buy meets every target in the proposal. Amazon does not: AUROC is below 0.75 and
+precision below 0.65. Its reviews are short (median 71 words after matching, against about 208 in
+training). Reproduce with `python evaluate.py runs/bert_s0 runs/bert_s1 runs/bert_s2 --threshold 0.481`.
 
 ### Where the score comes from
 
@@ -154,7 +173,7 @@ A first submission of the GPU job failed after 27 s, before training, and is not
 
 - Each DistilBERT number is the best of 6 checkpoints, and the configuration the best of 8, all chosen
   on validation. The TF-IDF "best of 36" is chosen the same way. These are slightly optimistic; the test
-  sets will give the unbiased comparison.
+  sets give the unbiased comparison.
 - GPU runs do not repeat exactly: seed 0 gave 0.7597 in the sweep and 0.7598 when run again.
 
 ## Which data to load
