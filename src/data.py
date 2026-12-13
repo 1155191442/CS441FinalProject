@@ -86,11 +86,16 @@ def cap_positives(df, cap, seed=0):
     return pd.concat([keep_pos, neg]).sort_index()
 
 
-def reviewer_activity(train_df, df):
-    """Bucket each row by how many train positives its reviewer wrote: 'unseen', '1-4', '5-9', '10+'.
-    Negatives inherit the bucket of the positive they are paired with."""
-    counts = train_df[train_df["label"] == 1].groupby("reviewer").size()
-    pos_rev = dict(zip(df["id"], df["reviewer"]))
-    rev = df.apply(lambda r: r["reviewer"] if r["label"] == 1 else pos_rev.get(r.get("matched_to", ""), ""), axis=1)
-    n = rev.map(counts).fillna(0).astype(int)
-    return pd.cut(n, [-1, 0, 4, 9, 10**9], labels=["unseen", "1-4", "5-9", "10+"]).astype(str)
+def pair_reviewer(df):
+    """Per row, the reviewer of the pair's positive (a negative inherits it through matched_to).
+    Reviews by one reviewer are not independent, so this is the unit for folds and resampling."""
+    ids = df["id"].where(df["label"] == 1, df["matched_to"]) if "matched_to" in df else df["id"]
+    return ids.map(reviewer_id)
+
+
+def reviewer_activity(df):
+    """Bucket each row by how many positives its pair's reviewer has in `df`: '1', '2-4', '5-9', '10+'.
+    The same buckets as check_shortcuts.py."""
+    rev = pair_reviewer(df)
+    n = rev.map(rev[df["label"] == 1].value_counts()).fillna(0).astype(int)
+    return pd.cut(n, [0, 1, 4, 9, 10**9], labels=["1", "2-4", "5-9", "10+"]).astype(str)

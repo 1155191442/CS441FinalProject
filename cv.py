@@ -28,8 +28,7 @@ def pair_groups(df, by="reviewer"):
     (Grouping on both at once collapses into one giant component, so that is not offered.)"""
     if by == "product":
         return list(df["product_id"])
-    pos_rev = dict(zip(df["id"], df["reviewer"]))
-    return [r if lab == 1 else pos_rev.get(m, m) for r, lab, m in zip(df["reviewer"], df["label"], df["matched_to"])]
+    return list(D.pair_reviewer(df))
 
 
 def main():
@@ -57,7 +56,7 @@ def main():
         s = model.predict_proba(ted["input_text"])
         oof[te] = s
         r = M.evaluate(ted["label"], s, M.choose_threshold(ted["label"], s), name=f"fold{k}", ci=False)
-        r["by_reviewer_activity"] = M.evaluate_by(ted["label"], s, D.reviewer_activity(trd, ted), r["threshold"])
+        r["by_reviewer_activity"] = M.evaluate_by(ted["label"], s, D.reviewer_activity(ted), r["threshold"])
         fold_res.append(r); print(M.fmt(r))
         if not args.no_save:
             model.save(out / f"fold{k}")
