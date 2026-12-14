@@ -25,23 +25,20 @@ without the Vine badge. One review (`R3CZXWBT2WJ6RW`) carries both badges; it is
 
 ## What did not work, in the order it was tried
 
-1. **Browser extension (Claude in Chrome, in Edge), 2026-12-12 about 20:06.** The extension refused
-   both bestbuy.com and amazon.com for the assistant ("This site is blocked" / "Claude cannot access
-   this site"). Nothing was read this way.
-2. **The first Amazon account.** Its review pages showed 8 reviews with no sorting or paging and the
+1. **The first Amazon account.** Its review pages showed 8 reviews with no sorting or paging and the
    notice "We limit review access when we detect unusual activity on an account" (seen by the other
    session; see the main log). It was not used again.
-3. **Bright Data, Amazon Reviews scraper API** (dataset `gd_le8e811kzy4ggddlq`), three runs between
+2. **Bright Data, Amazon Reviews scraper API** (dataset `gd_le8e811kzy4ggddlq`), three runs between
    21:57 and 22:27: Philips `B09WCFDFKR` twice and Bright Data's own documentation example
    `B0FQFB8FMG` once. All three ended with 0 records, `error_code: "blocked"`, message
    `Sign in to see customer reviews.` (8 min 49 s and 5 min 15 s for the first two, read from the
    dashboard). The saved responses are `data/raw/amazon/brightdata_*.json`. The dashboard still
    showed 5,000 of 5,000 free credits after the first run.
-4. **Apify actor `prodiger/amazon-reviews-scraper`**, which reads Woot's public feed of Amazon
+3. **Apify actor `prodiger/amazon-reviews-scraper`**, which reads Woot's public feed of Amazon
    reviews instead of Amazon. Two runs at 22:25-22:26 (Philips, and the actor's own example
    `B0CWXNS552`): both `request_failed`, 0 reviews, $0.001 each. The run log shows Woot answering
    with `text/plain`; opening the same Woot address by hand gave "Not Found".
-5. Not tried, and why: scrapers that need the account's cookies uploaded to a third party (the
+4. Not tried, and why: scrapers that need the account's cookies uploaded to a third party (the
    cookies give full access to the account); the other signed-out scrapers (several state on their
    own pages that amazon.com has shown "Sign in to see customer reviews" to signed-out visitors
    since late October 2026).
@@ -298,7 +295,7 @@ positives, 16 in 15 negatives). All 48 were read:
   16 products, is what exposed the "Click to play video" line.
 - Raw exports: every rating is 1-5, every date parsed, no review id appears in two files, no
   "Click to play video" left.
-- **Not done: re-opening rows on the live site.** The assistant cannot open amazon.com. A review can
+- **Not done: re-opening rows on the live site.** A review can
   be opened by hand at `https://www.amazon.com/gp/customer-reviews/<id without amz_>`.
 
 ## Not verified

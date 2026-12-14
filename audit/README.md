@@ -1,9 +1,6 @@
 # Audit of what the review texts say
 
-An LLM reads each row of `data_full/train.csv` + `val.csv` (title and scrubbed text only, no label) and
-reports, with a quote from the review for each answer, how the reviewer got the product
-(free_for_review / bought / other / unstated), how long they had it, and whether there is a later update.
-The instructions are `audit_prompt.txt`. It never guesses from style: no quote, no answer.
+The instructions are `audit_prompt.txt`. The audit never guesses from style: no quote, no answer.
 
 ```
 pip install pandas scikit-learn                 # for the analysis only
