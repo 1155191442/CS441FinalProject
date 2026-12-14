@@ -31,6 +31,9 @@ def main():
     ap.add_argument("--data", default=None)
     ap.add_argument("--threshold", type=float, default=None)
     ap.add_argument("--out", default=None, help="where to write results.json; default first run dir")
+    ap.add_argument("--all-rows", action="store_true",
+                    help="score every test review on its full text instead of the length-matched pairs; "
+                         "writes eval_all_* files")
     args = ap.parse_args()
 
     models = [load_any(r) for r in args.runs]
@@ -41,7 +44,8 @@ def main():
 
     results, scores = {"runs": args.runs, "threshold": thr, "sets": [], "breakdowns": {}}, []
     val = D.load_split("val", args.data)
-    sets = [("val", val)] + [(f"test_{p}", D.load_test(p, args.data)) for p in D.available_tests(args.data)]
+    sets = [("val", val)] + [(f"test_{p}", D.load_test(p, args.data, paired_only=not args.all_rows))
+                             for p in D.available_tests(args.data)]
     for name, df in sets:
         s = np.mean([m.predict_proba(df["input_text"]) for m in models], axis=0)
         groups = D.pair_reviewer(df) if name == "val" else None
@@ -52,8 +56,9 @@ def main():
         scores.append(pd.DataFrame({"set": name, "id": df["id"], "label": df["label"], "score": s}))
 
     out = Path(args.out or args.runs[0])
-    pd.concat(scores).to_csv(out / "eval_scores.csv", index=False)
-    (out / "eval_results.json").write_text(json.dumps(results, indent=2))
+    tag = "eval_all" if args.all_rows else "eval"
+    pd.concat(scores).to_csv(out / f"{tag}_scores.csv", index=False)
+    (out / f"{tag}_results.json").write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":

@@ -51,14 +51,15 @@ def load_split(name, data_dir=None):
 
 
 def load_test(platform, data_dir=None, paired_only=True, strict_only=False):
-    """platform: 'bestbuy' or 'amazon'. Uses text_matched on paired rows (the main result)."""
+    """platform: 'bestbuy' or 'amazon'. The main result is the paired rows on text_matched (each pair cut
+    to equal length). paired_only=False gives every review on its full text."""
     path = find_file(f"test_{platform}.csv", data_dir)
     df = pd.read_csv(path, keep_default_na=False)
     if paired_only and "pair_id" in df.columns:
         df = df[df["pair_id"] != ""]
     if strict_only and "strict_match" in df.columns:
         df = df[df["strict_match"].astype(int) == 1]
-    text_col = "text_matched" if "text_matched" in df.columns else "text"
+    text_col = "text_matched" if paired_only and "text_matched" in df.columns else "text"
     df = _prepare(df, text_col)
     df["platform"] = platform
     return df

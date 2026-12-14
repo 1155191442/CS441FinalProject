@@ -1,16 +1,21 @@
 #!/bin/bash
-# Hyperparameter sweeps behind the results in README.md. Run from the repo root.
+# Every run behind the results in README.md. Run from the repo root.
 #
 #   bash sweeps.sh tfidf      CPU, a few minutes: C x ngram_max x min_df, 36 fits
 #   sbatch -A <account> -p ghx4-interactive --gpus-per-node=1 --cpus-per-task=16 --mem=64G \
 #          -t 01:00:00 -o runs/bert_sweep/slurm-%j.log sweeps.sh bert
 #                             one GPU: dry run, lr x max_len (8 runs), then 3 seeds of the best
-#   bash sweeps.sh summary    collect every run into results/val_results.csv and results/val_scores.csv
+#   bash sweeps.sh test       score the saved models on both test sets (GPU advised): the length-matched
+#                             pairs, then every review on its full text
+#   bash sweeps.sh summary    collect every run into results/ (val_* and test_* files)
 #
 # A run whose results.json exists is skipped, so an interrupted sweep can be restarted.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
 PY=venv-cs441/bin/python
+# Weights are read from the local cache. Plain PyTorch ops: transformers would otherwise fetch GPU
+# kernels from the Hub, which fails offline.
+export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=NO TOKENIZERS_PARALLELISM=false
 
 run() {   # run <out dir> <name> <train.py flags...>
     local out=$1 name=$2; shift 2
@@ -24,9 +29,6 @@ tfidf)
     done; done; done
     ;;
 bert)
-    # Weights are read from the local cache. Plain PyTorch ops: transformers would otherwise fetch
-    # GPU kernels from the Hub, which fails offline.
-    export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=NO TOKENIZERS_PARALLELISM=false
     nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
     $PY train.py --model bert --dry-run --name bert_dryrun --no-save
     for lr in 1e-5 2e-5 3e-5 5e-5; do for len in 256 512; do
@@ -42,10 +44,16 @@ print("--lr", p["lr"], "--max-len", p["max_len"])')
         run runs "bert_s$seed" --model bert --seed "$seed" $best
     done
     ;;
+test)
+    for r in length_s0 tfidf_s0 bert_s0 bert_s1 bert_s2; do
+        [ -f "runs/$r/eval_results.json" ]     || $PY evaluate.py "runs/$r"
+        [ -f "runs/$r/eval_all_results.json" ] || $PY evaluate.py "runs/$r" --all-rows
+    done
+    ;;
 summary)
     mkdir -p results
     $PY - <<'EOF'
-import glob, json
+import glob, json, os
 import numpy as np, pandas as pd
 from src import data as D, metrics as M
 
@@ -86,9 +94,40 @@ if seeds:                                     # the seed ensemble: mean score, t
 pd.DataFrame(rows).to_csv("results/val_results.csv", index=False, float_format="%.4g")
 scores.to_csv("results/val_scores.csv", index=False, float_format="%.5f")
 print(f"wrote results/val_results.csv ({len(rows)} runs) and results/val_scores.csv ({len(scores)} rows)")
+
+# Test sets, from `sweeps.sh test`. input = matched: the length-matched pairs (the main result);
+# input = full: every review on its full text. Thresholds are the ones chosen on validation.
+column = {"length_s0": "length", "tfidf_s0": "tfidf", **{s: s for s in seeds}}
+threshold = {column[m]: json.load(open(f"runs/{m}/results.json"))["threshold"] for m in column}
+threshold["bert_ensemble"] = thr
+parts = []
+for inp, tag in (("matched", "eval"), ("full", "eval_all")):
+    if not all(os.path.exists(f"runs/{m}/{tag}_scores.csv") for m in column):
+        continue
+    part = None
+    for m, c in column.items():
+        e = pd.read_csv(f"runs/{m}/{tag}_scores.csv").rename(columns={"score": c})
+        e = e[e["set"] != "val"]
+        part = e if part is None else part.merge(e[["set", "id", c]], on=["set", "id"], validate="one_to_one")
+    part.insert(1, "input", inp)
+    parts.append(part)
+if parts:
+    test = pd.concat(parts, ignore_index=True)
+    test["set"] = test["set"].str.removeprefix("test_")
+    trows = []
+    for (name, inp), g in test.groupby(["set", "input"], sort=False):
+        scored = {**{c: g[c].values for c in column.values()}, "bert_ensemble": g[seeds].mean(axis=1).values}
+        for model, s in scored.items():
+            e = M.evaluate(g["label"].values, s, threshold[model])
+            trows.append({"set": name, "input": inp, "model": model, "reviews": e["n"], "positives": int(g["label"].sum()),
+                          "auroc": e["auroc"], "ci95_lo": e["auroc_ci95"][0], "ci95_hi": e["auroc_ci95"][1],
+                          "threshold": e["threshold"], "precision": e["precision"], "recall": e["recall"]})
+    pd.DataFrame(trows).to_csv("results/test_results.csv", index=False, float_format="%.4g")
+    test.to_csv("results/test_scores.csv", index=False, float_format="%.5f")
+    print(f"wrote results/test_results.csv ({len(trows)} rows) and results/test_scores.csv ({len(test)} rows)")
 EOF
     ;;
 *)
-    echo "usage: sweeps.sh tfidf|bert|summary" >&2; exit 1
+    echo "usage: sweeps.sh tfidf|bert|test|summary" >&2; exit 1
     ;;
 esac
